@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Battle Royale</title>
+    <title>Battle Royale — WebGL MVC</title>
     <style>
-      
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
@@ -51,7 +50,6 @@
             display: none !important;
         }
 
-    
         .glass {
             background: rgba(9, 16, 30, 0.74);
             backdrop-filter: blur(16px);
@@ -94,7 +92,6 @@
             right: -4rem;
         }
 
-    
         #menu-overlay {
             display: flex;
             align-items: center;
@@ -118,17 +115,9 @@
             gap: 1rem;
         }
 
-        .lobby-card::-webkit-scrollbar {
-            width: 6px;
-        }
-        .lobby-card::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 4px;
-        }
-        .lobby-card::-webkit-scrollbar-thumb {
-            background: rgba(56, 189, 248, 0.45);
-            border-radius: 4px;
-        }
+        .lobby-card::-webkit-scrollbar { width: 6px; }
+        .lobby-card::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); border-radius: 4px; }
+        .lobby-card::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.45); border-radius: 4px; }
 
         .lobby-header {
             display: flex;
@@ -175,10 +164,7 @@
             border-radius: 1rem;
         }
 
-        .stat-item {
-            text-align: center;
-        }
-
+        .stat-item { text-align: center; }
         .stat-lbl {
             font-size: 0.62rem;
             font-weight: 800;
@@ -186,29 +172,11 @@
             letter-spacing: 0.08em;
             color: #94a3b8;
         }
+        .stat-lbl.gold { color: #fcd34d; }
+        .stat-num { font-size: 1.15rem; font-weight: 900; color: #ffffff; margin-top: 0.1rem; }
+        .stat-num.gold { color: #fbbf24; }
+        .stat-divider { width: 1px; height: 1.8rem; background: rgba(255, 255, 255, 0.15); }
 
-        .stat-lbl.gold {
-            color: #fcd34d;
-        }
-
-        .stat-num {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: #ffffff;
-            margin-top: 0.1rem;
-        }
-
-        .stat-num.gold {
-            color: #fbbf24;
-        }
-
-        .stat-divider {
-            width: 1px;
-            height: 1.8rem;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-      
         .tab-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -232,12 +200,7 @@
             cursor: pointer;
             transition: all 0.18s ease;
         }
-
-        .tab-btn:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
+        .tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
         .tab-btn.active {
             background: linear-gradient(135deg, #06b6d4, #2563eb);
             color: #ffffff;
@@ -245,23 +208,9 @@
             box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
         }
 
-        .tab-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-        }
-
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .form-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 0.65rem;
-        }
+        .tab-panel { display: flex; flex-direction: column; gap: 0.9rem; }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.65rem; }
 
         .field-label {
             display: block;
@@ -286,30 +235,11 @@
             outline: none;
             transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
+        .input-control:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
 
-        .input-control:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
-        }
-
-        .quick-guide-box {
-            padding: 0.85rem 1rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(56, 189, 248, 0.22);
-        }
-
-        .quick-guide-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .quick-guide-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 0.45rem;
-        }
+        .quick-guide-box { padding: 0.85rem 1rem; border-radius: 1rem; border: 1px solid rgba(56, 189, 248, 0.22); }
+        .quick-guide-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .quick-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.45rem; }
 
         .quick-chip {
             display: flex;
@@ -322,7 +252,6 @@
             font-size: 0.75rem;
             color: #e2e8f0;
         }
-
         .quick-chip kbd {
             padding: 0.12rem 0.4rem;
             border-radius: 0.35rem;
@@ -349,29 +278,11 @@
             box-shadow: 0 6px 28px rgba(56, 189, 248, 0.42);
             transition: transform 0.15s ease, filter 0.15s ease;
         }
+        .btn-play:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-play:active { transform: translateY(1px) scale(0.99); }
 
-        .btn-play:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-        }
-
-        .btn-play:active {
-            transform: translateY(1px) scale(0.99);
-        }
-
-        
-        .wardrobe-grid {
-            display: grid;
-            grid-template-columns: 185px 1fr;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        @media (max-width: 580px) {
-            .wardrobe-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        .wardrobe-grid { display: grid; grid-template-columns: 185px 1fr; gap: 1rem; align-items: center; }
+        @media (max-width: 580px) { .wardrobe-grid { grid-template-columns: 1fr; } }
 
         .wardrobe-stage {
             padding: 0.65rem;
@@ -382,12 +293,7 @@
             justify-content: center;
         }
 
-        .swatch-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.45rem;
-        }
-
+        .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
         .swatch-btn {
             height: 2.15rem;
             border-radius: 0.65rem;
@@ -395,34 +301,12 @@
             cursor: pointer;
             transition: transform 0.14s ease, border-color 0.14s ease;
         }
+        .swatch-btn:hover { transform: scale(1.05); }
+        .swatch-btn.selected { border-color: #ffffff; transform: scale(1.06); box-shadow: 0 0 14px rgba(255, 255, 255, 0.45); }
 
-        .swatch-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .swatch-btn.selected {
-            border-color: #ffffff;
-            transform: scale(1.06);
-            box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
-        }
-
-        
-        .setting-card {
-            padding: 0.65rem 0.8rem;
-            border-radius: 0.85rem;
-        }
-
-        .keybind-box {
-            padding: 0.8rem;
-            border-radius: 1rem;
-        }
-
-        .keybind-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.6rem;
-        }
+        .setting-card { padding: 0.65rem 0.8rem; border-radius: 0.85rem; }
+        .keybind-box { padding: 0.8rem; border-radius: 1rem; }
+        .keybind-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
 
         .btn-small {
             padding: 0.3rem 0.65rem;
@@ -434,24 +318,11 @@
             font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.15s ease;
         }
+        .btn-small:hover { background: rgba(255, 255, 255, 0.18); }
 
-        .btn-small:hover {
-            background: rgba(255, 255, 255, 0.18);
-        }
-
-        .keybind-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 0.4rem;
-        }
-
-        @media (max-width: 560px) {
-            .keybind-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+        .keybind-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+        @media (max-width: 560px) { .keybind-grid { grid-template-columns: repeat(2, 1fr); } }
 
         .keybind-btn {
             padding: 0.45rem 0.55rem;
@@ -462,63 +333,17 @@
             text-align: left;
             font-family: inherit;
             cursor: pointer;
-            transition: border-color 0.15s ease, background 0.15s ease;
         }
+        .keybind-btn:hover { border-color: rgba(56, 189, 248, 0.55); }
+        .keybind-btn.listening { background: rgba(245, 158, 11, 0.24); border-color: #fbbf24; }
 
-        .keybind-btn:hover {
-            border-color: rgba(56, 189, 248, 0.55);
-        }
+        #game-hud { display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.25rem; }
+        .hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+        .hud-top-left { display: flex; flex-direction: column; gap: 0.5rem; }
+        .match-pill { padding: 0.55rem 1rem; border-radius: 1rem; display: flex; align-items: center; gap: 0.9rem; }
+        .storm-pill { padding: 0.45rem 0.85rem; border-radius: 0.85rem; display: flex; align-items: center; gap: 0.6rem; align-self: flex-start; }
 
-        .keybind-btn.listening {
-            background: rgba(245, 158, 11, 0.24);
-            border-color: #fbbf24;
-        }
-
-
-        #game-hud {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 1rem 1.25rem;
-        }
-
-        .hud-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-
-        .hud-top-left {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .match-pill {
-            padding: 0.55rem 1rem;
-            border-radius: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.9rem;
-        }
-
-        .storm-pill {
-            padding: 0.45rem 0.85rem;
-            border-radius: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            align-self: flex-start;
-        }
-
-        .minimap-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.35rem;
-        }
-
+        .minimap-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
         #minimap-container {
             width: 196px;
             height: 196px;
@@ -528,13 +353,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78), inset 0 0 18px rgba(0, 0, 0, 0.65);
             background: #061830;
         }
-
-        #minimapCanvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
+        #minimapCanvas { width: 100%; height: 100%; display: block; }
         #hud-poi-name {
             font-size: 0.75rem;
             font-weight: 900;
@@ -545,136 +364,26 @@
             padding-right: 0.35rem;
         }
 
-        .hud-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
+        .hud-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem; flex-wrap: wrap; }
+        .vitals-card { width: 15.5rem; padding: 0.8rem 0.95rem; border-radius: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+        .bar-track { width: 100%; height: 0.9rem; border-radius: 999px; background: rgba(2, 6, 23, 0.88); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); }
+        .bar-fill-shield { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc); transition: width 0.12s ease-out; }
+        .bar-fill-hp { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80, #a3e635); transition: width 0.12s ease-out; }
 
-        .vitals-card {
-            width: 15.5rem;
-            padding: 0.8rem 0.95rem;
-            border-radius: 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-        }
+        .mats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; font-size: 0.74rem; font-weight: 800; }
+        .mat-chip { padding: 0.28rem 0.2rem; border-radius: 0.5rem; background: rgba(2, 6, 23, 0.72); text-align: center; }
 
-        .bar-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.2rem;
-        }
+        .center-hud-stack { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 0 auto; }
+        #vehicle-dash { min-width: 17rem; padding: 0.65rem 1.1rem; border-radius: 1rem; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65); }
+        .veh-top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.35rem; }
+        .veh-speed-readout { font-size: 1.55rem; font-weight: 900; color: #ffffff; line-height: 1; }
+        .veh-speed-unit { font-size: 0.7rem; font-weight: 800; color: #38bdf8; }
+        .fuel-track { width: 100%; height: 0.55rem; border-radius: 999px; background: rgba(2, 6, 23, 0.85); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); }
+        .fuel-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.1s linear; }
 
-        .bar-track {
-            width: 100%;
-            height: 0.9rem;
-            border-radius: 999px;
-            background: rgba(2, 6, 23, 0.88);
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .bar-fill-shield {
-            height: 100%;
-            background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc);
-            transition: width 0.12s ease-out;
-        }
-
-        .bar-fill-hp {
-            height: 100%;
-            background: linear-gradient(90deg, #16a34a, #4ade80, #a3e635);
-            transition: width 0.12s ease-out;
-        }
-
-        .mats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.35rem;
-            font-size: 0.74rem;
-            font-weight: 800;
-        }
-
-        .mat-chip {
-            padding: 0.28rem 0.2rem;
-            border-radius: 0.5rem;
-            background: rgba(2, 6, 23, 0.72);
-            text-align: center;
-        }
-
-     
-        .center-hud-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0 auto;
-        }
-
-        #vehicle-dash {
-            min-width: 17rem;
-            padding: 0.65rem 1.1rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-        }
-
-        .veh-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .veh-speed-readout {
-            font-size: 1.55rem;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1;
-        }
-
-        .veh-speed-unit {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #38bdf8;
-        }
-
-        .fuel-track {
-            width: 100%;
-            height: 0.55rem;
-            border-radius: 999px;
-            background: rgba(2, 6, 23, 0.85);
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .fuel-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #f59e0b, #fde047);
-            transition: width 0.1s linear;
-        }
-
-        #build-hint-bar {
-            padding: 0.3rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #fcd34d;
-            letter-spacing: 0.04em;
-        }
-
-        #inventory-ui {
-            display: flex;
-            gap: 0.45rem;
-            padding: 0.45rem;
-            border-radius: 1rem;
-        }
+        #build-hint-bar { padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; color: #fcd34d; letter-spacing: 0.04em; }
+        #inventory-ui { display: flex; gap: 0.45rem; padding: 0.45rem; border-radius: 1rem; }
 
         .inventory-slot {
             width: 3.35rem;
@@ -690,7 +399,6 @@
             cursor: pointer;
             transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
         }
-
         .inventory-slot.active {
             border-color: #38bdf8;
             background: rgba(14, 116, 144, 0.48);
@@ -698,39 +406,12 @@
             box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
         }
 
-        .slot-key {
-            position: absolute;
-            top: 3px;
-            left: 6px;
-            font-size: 0.62rem;
-            font-weight: 800;
-            color: #cbd5e1;
-        }
+        .slot-key { position: absolute; top: 3px; left: 6px; font-size: 0.62rem; font-weight: 800; color: #cbd5e1; }
+        .slot-ammo { position: absolute; bottom: 2px; right: 5px; font-size: 0.66rem; font-weight: 800; color: #ffffff; text-shadow: 0 1px 2px #000; }
 
-        .slot-ammo {
-            position: absolute;
-            bottom: 2px;
-            right: 5px;
-            font-size: 0.66rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 0 1px 2px #000;
-        }
+        .right-ammo-box { width: 15.5rem; display: flex; justify-content: flex-end; }
+        #ammo-ui { width: 100%; padding: 0.7rem 1rem; border-radius: 1rem; text-align: right; }
 
-        .right-ammo-box {
-            width: 15.5rem;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        #ammo-ui {
-            width: 100%;
-            padding: 0.7rem 1rem;
-            border-radius: 1rem;
-            text-align: right;
-        }
-
-   
         #interaction-text {
             position: absolute;
             top: 57%;
@@ -747,61 +428,30 @@
             pointer-events: none;
         }
 
-     
-        #end-overlay {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            background: rgba(2, 6, 23, 0.86);
-            z-index: 50;
-        }
-
-        .end-card {
-            width: 100%;
-            max-width: 26rem;
-            padding: 2rem;
-            border-radius: 1.5rem;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.1rem;
-        }
-
-        .end-stats-grid {
-            width: 100%;
-            padding: 1rem;
-            border-radius: 1rem;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-        }
+        #end-overlay { display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(2, 6, 23, 0.86); z-index: 50; }
+        .end-card { width: 100%; max-width: 26rem; padding: 2rem; border-radius: 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+        .end-stats-grid { width: 100%; padding: 1rem; border-radius: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     </style>
 </head>
 <body>
 
-    
     <canvas id="gameCanvas" tabindex="0"></canvas>
-
-   
     <div id="interaction-text">[E] Interactuar</div>
 
-
+    <!-- LOBBY OVERLAY -->
     <div id="menu-overlay" class="ui-layer pointer-auto">
         <div class="lobby-orb orb-cyan"></div>
         <div class="lobby-orb orb-amber"></div>
 
         <div class="glass lobby-card">
-           
             <div class="lobby-header">
                 <div>
                     <div class="lobby-pill">
+                        <span>WebGL GPU</span>
+                        <span>•</span>
+                        <span>MVC Modular</span>
+                        <span>•</span>
                         <span>100 Jugadores</span>
-                        <span>•</span>
-                        <span>6 Biomas</span>
-                        <span>•</span>
-                        <span>Físicas Realistas</span>
                     </div>
                     <h1 class="lobby-title">BATTLE ROYALE</h1>
                 </div>
@@ -819,14 +469,13 @@
                 </div>
             </div>
 
-            
             <div class="tab-bar">
                 <button type="button" id="btn-inicio" class="tab-btn active" onclick="switchTab('inicio')">Inicio</button>
                 <button type="button" id="btn-vestuario" class="tab-btn" onclick="switchTab('vestuario')">Vestuario</button>
                 <button type="button" id="btn-ajustes" class="tab-btn" onclick="switchTab('ajustes')">Ajustes</button>
             </div>
 
-            
+            <!-- TAB 1: INICIO -->
             <div id="tab-inicio" class="tab-panel">
                 <div class="form-grid-2">
                     <div>
@@ -856,6 +505,7 @@
                 </button>
             </div>
 
+            
             <div id="tab-vestuario" class="tab-panel hidden">
                 <div class="wardrobe-grid">
                     <div class="glass-soft wardrobe-stage">
@@ -892,7 +542,7 @@
                 </div>
             </div>
 
-            
+            <!-- TAB 3: AJUSTES -->
             <div id="tab-ajustes" class="tab-panel hidden">
                 <div class="form-grid-3">
                     <div class="glass-soft setting-card">
@@ -933,9 +583,8 @@
         </div>
     </div>
 
-  
+    <!-- IN-GAME HUD -->
     <div id="game-hud" class="ui-layer hidden">
-       
         <div class="hud-top">
             <div class="hud-top-left">
                 <div class="glass match-pill">
@@ -950,7 +599,7 @@
                     </div>
                     <div class="stat-divider"></div>
                     <div>
-                        <div class="stat-lbl">FPS</div>
+                        <div class="stat-lbl">FPS • GPU</div>
                         <div id="hud-fps" style="font-size:0.85rem; font-weight:800; color:#38bdf8; margin-top:0.2rem;">60</div>
                     </div>
                 </div>
@@ -972,9 +621,7 @@
             </div>
         </div>
 
-       
         <div class="hud-bottom">
-           
             <div class="glass vitals-card pointer-auto">
                 <div>
                     <div class="bar-label" style="color:#7dd3fc;">
@@ -1001,7 +648,6 @@
                 </div>
             </div>
 
-            
             <div class="center-hud-stack pointer-auto">
                 <div id="vehicle-dash" class="glass hidden">
                     <div class="veh-top-row">
@@ -1021,13 +667,12 @@
                 </div>
 
                 <div id="build-hint-bar" class="glass hidden">
-                    CONSTRUCCIÓN • [Clic Izq] Colocar • [Clic Der / Esc] Cancelar
+                
                 </div>
 
                 <div id="inventory-ui" class="glass"></div>
             </div>
 
-          
             <div class="right-ammo-box pointer-auto">
                 <div id="ammo-ui" class="glass hidden">
                     <div id="hud-weapon-name" style="font-size:0.68rem; font-weight:800; letter-spacing:0.08em; color:#38bdf8;">FUSIL DE ASALTO</div>
@@ -1040,7 +685,7 @@
         </div>
     </div>
 
- 
+    
     <div id="end-overlay" class="ui-layer pointer-auto">
         <div class="glass end-card">
             <div id="end-badge" class="lobby-pill" style="margin:0;">Fin de la Partida</div>
@@ -1065,6 +710,20 @@
 
 <script>
 
+const IRenderable = { name: 'IRenderable', methods: ['draw'] };
+const IDamageable = { name: 'IDamageable', methods: ['takeDamage'] };
+const IInteractable = { name: 'IInteractable', methods: ['getInteractionPrompt', 'interact'] };
+const IUpdatable = { name: 'IUpdatable', methods: ['update'] };
+
+function assertImplements(instance, iface) {
+    for (let i = 0; i < iface.methods.length; i++) {
+        const m = iface.methods[i];
+        if (typeof instance[m] !== 'function') {
+            throw new TypeError(`${instance.constructor.name} no implementa el método '${m}' de la interfaz ${iface.name}.`);
+        }
+    }
+}
+
 
 class EventBus {
     constructor() {
@@ -1080,21 +739,12 @@ class EventBus {
         if (!this.listeners.has(event)) this.listeners.set(event, []);
         this.listeners.get(event).push(callback);
     }
-    off(event, callback) {
-        if (!this.listeners.has(event)) return;
-        const arr = this.listeners.get(event).filter(cb => cb !== callback);
-        this.listeners.set(event, arr);
-    }
     emit(event, payload = null) {
         const arr = this.listeners.get(event);
         if (!arr) return;
-        for (let i = 0; i < arr.length; i++) {
-            arr[i](payload);
-        }
+        for (let i = 0; i < arr.length; i++) arr[i](payload);
     }
 }
-
-
 
 class StatsRepository {
     constructor() {
@@ -1116,11 +766,7 @@ class StatsRepository {
     }
     set(key, val) {
         this.mem[key] = val;
-        try {
-            localStorage.setItem(key, JSON.stringify(val));
-        } catch (e) {
-            
-        }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 }
 
@@ -1227,7 +873,6 @@ function compactArrayInPlace(arr, keepFn) {
 }
 
 
-
 const PhysicsEngine = {
     resolveCircleAABB(circle, rx, ry, rw, rh) {
         const closestX = MathU.clamp(circle.x, rx, rx + rw);
@@ -1236,15 +881,12 @@ const PhysicsEngine = {
         const dy = circle.y - closestY;
         const distSq = dx * dx + dy * dy;
         const r = circle.radius;
-
         if (distSq >= r * r) return false;
 
         let nx = 0, ny = 0, pen = 0;
         if (distSq > 0.0001) {
             const dist = Math.sqrt(distSq);
-            nx = dx / dist;
-            ny = dy / dist;
-            pen = r - dist;
+            nx = dx / dist; ny = dy / dist; pen = r - dist;
         } else {
             const leftPen = Math.abs(circle.x - rx);
             const rightPen = Math.abs((rx + rw) - circle.x);
@@ -1256,15 +898,10 @@ const PhysicsEngine = {
             else if (minPen === topPen) { ny = -1; pen = topPen + r; }
             else { ny = 1; pen = botPen + r; }
         }
-
         circle.x += nx * pen;
         circle.y += ny * pen;
-
         const vn = circle.vx * nx + circle.vy * ny;
-        if (vn < 0) {
-            circle.vx -= vn * nx;
-            circle.vy -= vn * ny;
-        }
+        if (vn < 0) { circle.vx -= vn * nx; circle.vy -= vn * ny; }
         return true;
     },
 
@@ -1273,17 +910,14 @@ const PhysicsEngine = {
         const dy = circle.y - oy;
         const distSq = dx * dx + dy * dy;
         const minDist = circle.radius + orad;
-
         if (distSq >= minDist * minDist) return false;
 
         const dist = Math.max(0.001, Math.sqrt(distSq));
         const nx = dx / dist;
         const ny = dy / dist;
         const pen = minDist - dist;
-
         circle.x += nx * pen;
         circle.y += ny * pen;
-
         const vn = circle.vx * nx + circle.vy * ny;
         if (vn < 0) {
             circle.vx -= (1 + bounceFactor) * vn * nx;
@@ -1293,7 +927,6 @@ const PhysicsEngine = {
     }
 };
 
-
 class SpatialHashGrid {
     constructor(worldSize, cellSize = 250) {
         this.cellSize = cellSize;
@@ -1301,12 +934,8 @@ class SpatialHashGrid {
         this.buckets = new Map();
         this._seenToken = 1;
     }
-    clear() {
-        this.buckets.clear();
-    }
-    _key(cx, cy) {
-        return (cx << 16) ^ cy;
-    }
+    clear() { this.buckets.clear(); }
+    _key(cx, cy) { return (cx << 16) ^ cy; }
     insert(ent) {
         if (ent._shCells) this.remove(ent);
         const r = (ent.type === 'HOUSE')
@@ -1321,10 +950,7 @@ class SpatialHashGrid {
             for (let cx = minCx; cx <= maxCx; cx++) {
                 const k = this._key(cx, cy);
                 let bucket = this.buckets.get(k);
-                if (!bucket) {
-                    bucket = [];
-                    this.buckets.set(k, bucket);
-                }
+                if (!bucket) { bucket = []; this.buckets.set(k, bucket); }
                 bucket.push(ent);
                 cells.push(k);
             }
@@ -1337,10 +963,7 @@ class SpatialHashGrid {
             const bucket = this.buckets.get(ent._shCells[i]);
             if (bucket) {
                 const idx = bucket.indexOf(ent);
-                if (idx !== -1) {
-                    bucket[idx] = bucket[bucket.length - 1];
-                    bucket.pop();
-                }
+                if (idx !== -1) { bucket[idx] = bucket[bucket.length - 1]; bucket.pop(); }
             }
         }
         ent._shCells = null;
@@ -1367,7 +990,6 @@ class SpatialHashGrid {
     }
 }
 
-
 const IslandGeography = {
     radii: [],
     segments: 360,
@@ -1381,11 +1003,7 @@ const IslandGeography = {
         for (let i = 0; i < this.segments; i++) {
             const a = (i / this.segments) * Math.PI * 2;
             const base = WORLD_SIZE * 0.43;
-            const wave =
-                Math.sin(a * 3 + p1) * 350 +
-                Math.cos(a * 5 + p2) * 230 +
-                Math.sin(a * 9) * 125 +
-                Math.cos(a * 15) * 55;
+            const wave = Math.sin(a * 3 + p1) * 350 + Math.cos(a * 5 + p2) * 230 + Math.sin(a * 9) * 125 + Math.cos(a * 15) * 55;
             this.radii.push(base + wave);
         }
     },
@@ -1422,10 +1040,7 @@ const IslandGeography = {
             const d = MathU.dist(x, y, b.x, b.y);
             if (d < b.r) {
                 const w = 1 - (d / b.r);
-                if (w > bestWeight) {
-                    bestWeight = w;
-                    best = b;
-                }
+                if (w > bestWeight) { bestWeight = w; best = b; }
             }
         }
         return best;
@@ -1435,17 +1050,13 @@ const IslandGeography = {
         let minD = Infinity;
         for (const p of POIS) {
             const d = MathU.distSq(x, y, p.x, p.y);
-            if (d < minD) {
-                minD = d;
-                best = p;
-            }
+            if (d < minD) { minD = d; best = p; }
         }
         return best;
     },
     buildRoadNetwork() {
         this.roads = [];
         this.roundabouts = [];
-
         const innerNodes = [];
         const innerCount = 8;
         const innerR = 1350;
@@ -1456,7 +1067,6 @@ const IslandGeography = {
         for (let i = 0; i < innerCount; i++) {
             this.roads.push({ x1: innerNodes[i].x, y1: innerNodes[i].y, x2: innerNodes[(i + 1) % innerCount].x, y2: innerNodes[(i + 1) % innerCount].y });
         }
-
         const outerNodes = [];
         const outerCount = 16;
         for (let i = 0; i < outerCount; i++) {
@@ -1467,7 +1077,6 @@ const IslandGeography = {
         for (let i = 0; i < outerCount; i++) {
             this.roads.push({ x1: outerNodes[i].x, y1: outerNodes[i].y, x2: outerNodes[(i + 1) % outerCount].x, y2: outerNodes[(i + 1) % outerCount].y });
         }
-
         this.roundabouts.push({ x: CENTER, y: CENTER, r: 140 });
         for (let i = 1; i < POIS.length; i++) {
             const poi = POIS[i];
@@ -1491,10 +1100,7 @@ const IslandGeography = {
         let bestRoad = null;
         for (let i = 0; i < this.roads.length; i++) {
             const d = this.distToRoadSegment(x, y, this.roads[i]);
-            if (d < minDist) {
-                minDist = d;
-                bestRoad = this.roads[i];
-            }
+            if (d < minDist) { minDist = d; bestRoad = this.roads[i]; }
         }
         return { dist: minDist, road: bestRoad };
     },
@@ -1511,10 +1117,11 @@ const IslandGeography = {
 
 
 
+
 class AbstractEntity {
     constructor(x, y, radius, type) {
         if (new.target === AbstractEntity) {
-            throw new TypeError('Clase abstracta AbstractEntity no puede ser instanciada directamente.');
+            throw new TypeError('AbstractEntity es una clase abstracta y no puede instanciarse.');
         }
         this.x = x;
         this.y = y;
@@ -1524,8 +1131,6 @@ class AbstractEntity {
         this.maxHp = 100;
         this.solid = true;
     }
-
-    
     takeDamage(amt, isCrit = false, model = null) {
         this.hp -= amt;
         Bus.emit('DAMAGE_POPUP', { x: this.x, y: this.y, val: amt, color: isCrit ? '#ef4444' : '#fde047' });
@@ -1535,13 +1140,7 @@ class AbstractEntity {
         }
         return false;
     }
-
-    
-    draw(ctx, model) {
-        throw new Error(`El método abstracto draw() debe ser implementado por ${this.constructor.name}.`);
-    }
-
-   
+    draw(ctx, model) { throw new Error('Método abstracto draw() no implementado.'); }
     onDestroy(model) {}
 }
 
@@ -1549,62 +1148,45 @@ class AbstractEntity {
 class AbstractActor extends AbstractEntity {
     constructor(x, y, radius, type) {
         if (new.target === AbstractActor) {
-            throw new TypeError('Clase abstracta AbstractActor no puede ser instanciada directamente.');
+            throw new TypeError('AbstractActor es una clase abstracta y no puede instanciarse.');
         }
         super(x, y, radius, type);
         this.vx = 0;
         this.vy = 0;
         this.angle = 0;
     }
-
-    update(dt, model) {
-        throw new Error(`El método abstracto update() debe ser implementado por ${this.constructor.name}.`);
-    }
-
-    resolveCollisions(model) {
-        throw new Error(`El método abstracto resolveCollisions() debe ser implementado por ${this.constructor.name}.`);
-    }
+    update(dt, model) { throw new Error('Método abstracto update() no implementado.'); }
+    resolveCollisions(model) { throw new Error('Método abstracto resolveCollisions() no implementado.'); }
 }
 
 
 class AbstractInteractable extends AbstractEntity {
     constructor(x, y, radius, type) {
         if (new.target === AbstractInteractable) {
-            throw new TypeError('Clase abstracta AbstractInteractable no puede ser instanciada directamente.');
+            throw new TypeError('AbstractInteractable es una clase abstracta y no puede instanciarse.');
         }
         super(x, y, radius, type);
         this.solid = false;
     }
-
-    getInteractionPrompt(keyLabel) {
-        throw new Error(`El método abstracto getInteractionPrompt() debe ser implementado por ${this.constructor.name}.`);
-    }
-
-    interact(actor, model) {
-        throw new Error(`El método abstracto interact() debe ser implementado por ${this.constructor.name}.`);
-    }
+    getInteractionPrompt(keyLabel) { throw new Error('Método abstracto getInteractionPrompt() no implementado.'); }
+    interact(actor, model) { throw new Error('Método abstracto interact() no implementado.'); }
 }
 
 
 class AbstractAIStrategy {
     constructor(visionRange, buildProb, thinkInterval) {
         if (new.target === AbstractAIStrategy) {
-            throw new TypeError('Clase abstracta AbstractAIStrategy no puede ser instanciada directamente.');
+            throw new TypeError('AbstractAIStrategy es una clase abstracta y no puede instanciarse.');
         }
         this.visionRange = visionRange;
         this.buildProb = buildProb;
         this.thinkInterval = thinkInterval;
     }
-
-    execute(bot, dt, model) {
-        throw new Error(`El método abstracto execute() debe ser implementado por ${this.constructor.name}.`);
-    }
-
+    execute(bot, dt, model) { throw new Error('Método abstracto execute() no implementado.'); }
     steerAroundObstacles(bot, model) {
         const ang = MathU.angle(bot.x, bot.y, bot.moveTarget.x, bot.moveTarget.y);
         const probeX = bot.x + Math.cos(ang) * 78;
         const probeY = bot.y + Math.sin(ang) * 78;
-
         if (IslandGeography.isWater(probeX, probeY, 45)) {
             const toCenter = MathU.angle(bot.x, bot.y, CENTER, CENTER);
             bot.moveTarget.x = bot.x + Math.cos(toCenter) * 320;
@@ -1625,13 +1207,10 @@ class AbstractAIStrategy {
 
 class EasyAIStrategy extends AbstractAIStrategy {
     constructor() { super(750, 0.16, 0.38); }
-    execute(bot, dt, model) {
-        this._runTacticalLoop(bot, dt, model, false);
-    }
+    execute(bot, dt, model) { this._runTacticalLoop(bot, dt, model, false); }
     _runTacticalLoop(bot, dt, model, predictive) {
         bot.aiThinkTimer -= dt;
         const distStorm = MathU.dist(bot.x, bot.y, model.storm.x, model.storm.y);
-
         if (distStorm > model.storm.radius - 260 || IslandGeography.isWater(bot.x, bot.y, 120)) {
             bot.aiState = 'FLEEING';
             const safeAng = MathU.angle(bot.x, bot.y, model.storm.x, model.storm.y);
@@ -1640,7 +1219,6 @@ class EasyAIStrategy extends AbstractAIStrategy {
             this.steerAroundObstacles(bot, model);
             return;
         }
-
         if (bot.hp < 55 && bot.aiState !== 'FIGHTING') {
             for (let i = 1; i < 6; i++) {
                 const s = bot.inventory[i];
@@ -1651,10 +1229,8 @@ class EasyAIStrategy extends AbstractAIStrategy {
                 }
             }
         }
-
         const nearCamera = Math.abs(bot.x - model.camera.x) < 1600 && Math.abs(bot.y - model.camera.y) < 1400;
         const shouldScan = nearCamera || ((bot.botIndex + model.frameIndex) % 3 === 0);
-
         if (bot.aiThinkTimer <= 0 && shouldScan) {
             bot.aiThinkTimer = nearCamera ? this.thinkInterval : this.thinkInterval * 1.6;
             bot.target = null;
@@ -1666,30 +1242,22 @@ class EasyAIStrategy extends AbstractAIStrategy {
                     const dy = p.y - bot.y;
                     if (Math.abs(dx) < this.visionRange && Math.abs(dy) < this.visionRange) {
                         const dSq = dx * dx + dy * dy;
-                        if (dSq < bestDistSq) {
-                            bestDistSq = dSq;
-                            bot.target = p;
-                        }
+                        if (dSq < bestDistSq) { bestDistSq = dSq; bot.target = p; }
                     }
                 }
             }
             if (Math.random() < 0.35) bot.strafeDir *= -1;
         }
-
         if (bot.target && bot.target.hp > 0) {
             bot.aiState = 'FIGHTING';
             const d = MathU.dist(bot.x, bot.y, bot.target.x, bot.target.y);
             const w = bot.getWeapon();
-
             if (w.type === 'RANGED' && predictive) {
                 const travelTime = d / (w.speed * 100);
-                const leadX = bot.target.x + bot.target.vx * travelTime;
-                const leadY = bot.target.y + bot.target.vy * travelTime;
-                bot.angle = MathU.angle(bot.x, bot.y, leadX, leadY);
+                bot.angle = MathU.angle(bot.x, bot.y, bot.target.x + bot.target.vx * travelTime, bot.target.y + bot.target.vy * travelTime);
             } else {
                 bot.angle = MathU.angle(bot.x, bot.y, bot.target.x, bot.target.y);
             }
-
             if (w.type === 'MELEE' || d > 380) {
                 bot.moveTarget.x = bot.target.x;
                 bot.moveTarget.y = bot.target.y;
@@ -1699,7 +1267,6 @@ class EasyAIStrategy extends AbstractAIStrategy {
                 bot.moveTarget.y = bot.y + Math.sin(strafeAng) * 165;
             }
             this.steerAroundObstacles(bot, model);
-
             if (w.type === 'RANGED' && d < w.range * 0.92) bot.useItem(model);
             else if (w.type === 'MELEE' && d < 75) bot.useItem(model);
         } else {
@@ -1726,6 +1293,7 @@ class HardAIStrategy extends EasyAIStrategy {
 
 
 
+
 class Tree extends AbstractEntity {
     constructor(x, y, biomeId) {
         super(x, y, 22, 'TREE');
@@ -1734,7 +1302,6 @@ class Tree extends AbstractEntity {
         this.maxHp = 140;
         this.biomeId = biomeId;
         this.canopyAlpha = 1.0;
-        this.rot = Math.random() * Math.PI * 2;
     }
     draw(cx, model) {
         const distPlayer = model.myPlayer ? MathU.dist(this.x, this.y, model.myPlayer.x, model.myPlayer.y) : 999;
@@ -1747,24 +1314,11 @@ class Tree extends AbstractEntity {
         cx.fill();
 
         cx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-        cx.beginPath();
-        cx.arc(this.x + 2, this.y + 3, 17, 0, Math.PI * 2);
-        cx.fill();
+        cx.beginPath(); cx.arc(this.x + 2, this.y + 3, 17, 0, Math.PI * 2); cx.fill();
 
-        const barkColor = this.biomeId === 'VOLCANO' ? '#1c1917' : '#5c3310';
-        cx.fillStyle = barkColor;
-        cx.beginPath();
-        cx.arc(this.x, this.y, 13, 0, Math.PI * 2);
-        cx.fill();
-        cx.strokeStyle = '#3b1f08';
-        cx.lineWidth = 2;
-        cx.stroke();
-
-        cx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        cx.lineWidth = 1.2;
-        cx.beginPath();
-        cx.arc(this.x - 2, this.y - 2, 6, 0, Math.PI * 2);
-        cx.stroke();
+        cx.fillStyle = this.biomeId === 'VOLCANO' ? '#1c1917' : '#5c3310';
+        cx.beginPath(); cx.arc(this.x, this.y, 13, 0, Math.PI * 2); cx.fill();
+        cx.strokeStyle = '#3b1f08'; cx.lineWidth = 2; cx.stroke();
 
         const canopySprite = SpriteCache.getInstance().trees[this.biomeId] || SpriteCache.getInstance().trees.GRASS;
         if (canopySprite) {
@@ -1780,6 +1334,7 @@ class Tree extends AbstractEntity {
     }
 }
 
+/** MODELO 2/10: Rock */
 class Rock extends AbstractEntity {
     constructor(x, y, biomeId) {
         super(x, y, 27, 'ROCK');
@@ -1792,10 +1347,7 @@ class Rock extends AbstractEntity {
         cx.save();
         cx.translate(this.x, this.y);
         cx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-        cx.beginPath();
-        cx.ellipse(SUN.dx * 0.85, SUN.dy * 0.85, this.radius * 1.05, this.radius * 0.78, 0.4, 0, Math.PI * 2);
-        cx.fill();
-
+        cx.beginPath(); cx.ellipse(SUN.dx * 0.85, SUN.dy * 0.85, this.radius * 1.05, this.radius * 0.78, 0.4, 0, Math.PI * 2); cx.fill();
         cx.rotate(this.rot);
         const rockSprite = SpriteCache.getInstance().rocks[this.biomeId] || SpriteCache.getInstance().rocks.GRASS;
         if (rockSprite) cx.drawImage(rockSprite, -38, -38);
@@ -1807,6 +1359,7 @@ class Rock extends AbstractEntity {
     }
 }
 
+/** MODELO 3/10: Structure */
 class Structure extends AbstractEntity {
     constructor(x, y, angle, buildType, hp, color) {
         super(x, y, 36, 'STRUCTURE');
@@ -1820,47 +1373,31 @@ class Structure extends AbstractEntity {
         cx.save();
         cx.translate(this.x, this.y);
         cx.rotate(this.angle);
-
         cx.fillStyle = 'rgba(0, 0, 0, 0.3)';
         if (this.buildType === 'WALL') {
             cx.fillRect(-42, 2, 92, 18);
             cx.fillStyle = this.color;
             cx.fillRect(-46, -9, 92, 18);
-            cx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-            cx.lineWidth = 2;
-            cx.strokeRect(-46, -9, 92, 18);
+            cx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; cx.lineWidth = 2; cx.strokeRect(-46, -9, 92, 18);
         } else if (this.buildType === 'STAIR') {
             cx.fillRect(-36, -34, 84, 84);
             cx.fillStyle = this.color;
             cx.fillRect(-42, -42, 84, 84);
-            cx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
-            cx.lineWidth = 3;
-            for (let i = -28; i <= 28; i += 18) {
-                cx.beginPath();
-                cx.moveTo(-42, i);
-                cx.lineTo(42, i);
-                cx.stroke();
-            }
+            cx.strokeStyle = 'rgba(0, 0, 0, 0.45)'; cx.lineWidth = 3;
+            for (let i = -28; i <= 28; i += 18) { cx.beginPath(); cx.moveTo(-42, i); cx.lineTo(42, i); cx.stroke(); }
         } else {
             cx.fillRect(-36, -34, 84, 84);
             cx.fillStyle = this.color;
             cx.fillRect(-42, -42, 84, 84);
-            cx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-            cx.lineWidth = 3;
-            cx.beginPath();
-            cx.moveTo(-42, -42);
-            cx.lineTo(42, 42);
-            cx.moveTo(42, -42);
-            cx.lineTo(-42, 42);
-            cx.stroke();
+            cx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; cx.lineWidth = 3;
+            cx.beginPath(); cx.moveTo(-42, -42); cx.lineTo(42, 42); cx.moveTo(42, -42); cx.lineTo(-42, 42); cx.stroke();
         }
         cx.restore();
     }
-    onDestroy() {
-        Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: this.color, count: 14 });
-    }
+    onDestroy() { Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: this.color, count: 14 }); }
 }
 
+/** MODELO 4/10: House */
 class House extends AbstractEntity {
     constructor(x, y, w, h, matType) {
         super(x, y, Math.max(w, h) * 0.6, 'HOUSE');
@@ -1883,114 +1420,47 @@ class House extends AbstractEntity {
             { x: x - w / 2, y: y - h / 2, w: t, h: h / 2 - doorGap / 2, hp: wallHp, maxHp: wallHp, c: wallColor },
             { x: x - w / 2, y: y + doorGap / 2, w: t, h: h / 2 - doorGap / 2, hp: wallHp, maxHp: wallHp, c: wallColor }
         ];
-
-        this.door = {
-            x: x - w / 2,
-            y: y - doorGap / 2,
-            w: t,
-            h: doorGap,
-            open: false,
-            hp: 140
-        };
+        this.door = { x: x - w / 2, y: y - doorGap / 2, w: t, h: doorGap, open: false, hp: 140 };
     }
     draw(cx) {
         const left = this.x - this.w / 2;
         const top = this.y - this.h / 2;
-
         cx.fillStyle = 'rgba(0, 0, 0, 0.28)';
         cx.fillRect(left + SUN.dx * 0.9, top + SUN.dy * 0.9, this.w, this.h);
-
         cx.fillStyle = this.floorColor;
         cx.fillRect(left, top, this.w, this.h);
-
-        cx.strokeStyle = 'rgba(0, 0, 0, 0.16)';
-        cx.lineWidth = 1.5;
-        if (this.matType === 'WOOD') {
-            for (let py = top + 24; py < top + this.h; py += 24) {
-                cx.beginPath();
-                cx.moveTo(left, py);
-                cx.lineTo(left + this.w, py);
-                cx.stroke();
-            }
-        } else {
-            for (let px = left + 36; px < left + this.w; px += 36) {
-                cx.beginPath();
-                cx.moveTo(px, top);
-                cx.lineTo(px, top + this.h);
-                cx.stroke();
-            }
-            for (let py = top + 36; py < top + this.h; py += 36) {
-                cx.beginPath();
-                cx.moveTo(left, py);
-                cx.lineTo(left + this.w, py);
-                cx.stroke();
-            }
-        }
-
-        if (this.matType === 'METAL') {
-            cx.strokeStyle = 'rgba(34, 211, 238, 0.5)';
-            cx.lineWidth = 3;
-            cx.strokeRect(left + 4, top + 4, this.w - 8, this.h - 8);
-        }
 
         for (const w of this.walls) {
             if (w.hp > 0) {
                 cx.fillStyle = w.c;
                 cx.fillRect(w.x, w.y, w.w, w.h);
-                cx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-                cx.lineWidth = 1.5;
-                cx.strokeRect(w.x, w.y, w.w, w.h);
-
-                if (w.hp < w.maxHp * 0.75) {
-                    cx.strokeStyle = 'rgba(15, 23, 42, 0.75)';
-                    cx.lineWidth = 2;
-                    const midX = w.x + w.w * 0.5;
-                    const midY = w.y + w.h * 0.5;
-                    cx.beginPath();
-                    cx.moveTo(midX - 6, midY - 4);
-                    cx.lineTo(midX + 2, midY + 1);
-                    cx.lineTo(midX + 7, midY - 3);
-                    if (w.hp < w.maxHp * 0.4) {
-                        cx.moveTo(midX - 14, midY + 4);
-                        cx.lineTo(midX + 12, midY - 4);
-                    }
-                    cx.stroke();
-                }
+                cx.strokeStyle = 'rgba(255, 255, 255, 0.18)'; cx.lineWidth = 1.5; cx.strokeRect(w.x, w.y, w.w, w.h);
             }
         }
-
         if (this.door && this.door.hp > 0) {
             cx.save();
             cx.translate(this.door.x + this.door.w / 2, this.door.y);
             if (this.door.open) cx.rotate(-Math.PI / 2);
             cx.fillStyle = '#d97706';
             cx.fillRect(-this.door.w / 2, 0, this.door.w, this.door.h);
-            cx.strokeStyle = '#fef3c7';
-            cx.lineWidth = 1.5;
-            cx.strokeRect(-this.door.w / 2, 0, this.door.w, this.door.h);
-            cx.fillStyle = '#fef08a';
-            cx.beginPath();
-            cx.arc(3, this.door.h - 10, 2.5, 0, Math.PI * 2);
-            cx.fill();
+            cx.strokeStyle = '#fef3c7'; cx.lineWidth = 1.5; cx.strokeRect(-this.door.w / 2, 0, this.door.w, this.door.h);
             cx.restore();
         }
     }
 }
 
+/** MODELO 5/10: Chest */
 class Chest extends AbstractInteractable {
     constructor(x, y) {
         super(x, y, 22, 'CHEST');
         this.opened = false;
     }
-    getInteractionPrompt(keyLabel) {
-        return `[${keyLabel}] Abrir Cofre`;
-    }
+    getInteractionPrompt(keyLabel) { return `[${keyLabel}] Abrir Cofre`; }
     interact(actor, model) {
         if (this.opened) return;
         this.opened = true;
         this.hp = 0;
         Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: '#facc15', count: 18 });
-
         const weapons = [ITEMS.AR, ITEMS.SHOTGUN, ITEMS.SMG, ITEMS.SNIPER, ITEMS.PISTOL];
         const heals = [ITEMS.CHUG, ITEMS.MINI, ITEMS.MEDKIT];
         model.addEntity(EntityFactory.createLoot(this.x - 24, this.y + 10, weapons[MathU.randInt(0, weapons.length - 1)]));
@@ -2002,19 +1472,11 @@ class Chest extends AbstractInteractable {
         if (this.opened) return;
         cx.fillStyle = 'rgba(0, 0, 0, 0.32)';
         cx.fillRect(this.x - 14, this.y - 8, 36, 26);
-
-        const glowSprite = SpriteCache.getInstance().getGlow('#facc15', 32);
-        cx.drawImage(glowSprite, this.x - 32, this.y - 32);
-
+        cx.drawImage(SpriteCache.getInstance().getGlow('#facc15', 32), this.x - 32, this.y - 32);
         cx.fillStyle = '#ca8a04';
-        cx.beginPath();
-        cx.roundRect(this.x - 18, this.y - 13, 36, 26, 5);
-        cx.fill();
-        cx.strokeStyle = '#fef08a';
-        cx.lineWidth = 2.5;
-        cx.stroke();
-        cx.fillStyle = '#fef08a';
-        cx.fillRect(this.x - 4, this.y - 4, 8, 8);
+        cx.beginPath(); cx.roundRect(this.x - 18, this.y - 13, 36, 26, 5); cx.fill();
+        cx.strokeStyle = '#fef08a'; cx.lineWidth = 2.5; cx.stroke();
+        cx.fillStyle = '#fef08a'; cx.fillRect(this.x - 4, this.y - 4, 8, 8);
     }
 }
 
@@ -2023,9 +1485,7 @@ class AmmoBox extends AbstractInteractable {
         super(x, y, 18, 'AMMOBOX');
         this.opened = false;
     }
-    getInteractionPrompt(keyLabel) {
-        return `[${keyLabel}] Abrir Caja de Munición`;
-    }
+    getInteractionPrompt(keyLabel) { return `[${keyLabel}] Abrir Caja de Munición`; }
     interact(actor, model) {
         if (this.opened) return;
         this.opened = true;
@@ -2039,63 +1499,38 @@ class AmmoBox extends AbstractInteractable {
         cx.fillStyle = 'rgba(0, 0, 0, 0.3)';
         cx.fillRect(this.x - 10, this.y - 6, 28, 20);
         cx.fillStyle = '#166534';
-        cx.beginPath();
-        cx.roundRect(this.x - 14, this.y - 10, 28, 20, 4);
-        cx.fill();
-        cx.strokeStyle = '#86efac';
-        cx.lineWidth = 2;
-        cx.stroke();
-        cx.fillStyle = '#facc15';
-        cx.fillRect(this.x - 8, this.y - 2, 16, 4);
+        cx.beginPath(); cx.roundRect(this.x - 14, this.y - 10, 28, 20, 4); cx.fill();
+        cx.strokeStyle = '#86efac'; cx.lineWidth = 2; cx.stroke();
+        cx.fillStyle = '#facc15'; cx.fillRect(this.x - 8, this.y - 2, 16, 4);
     }
 }
 
+/** MODELO 6/10: Loot */
 class Loot extends AbstractInteractable {
     constructor(x, y, item, w = 0, s = 0, m = 0) {
         super(x, y, 17, 'LOOT');
         this.item = item;
-        this.mats = {
-            wood: w || item.wood || 0,
-            stone: s || item.stone || 0,
-            metal: m || item.metal || 0
-        };
+        this.mats = { wood: w || item.wood || 0, stone: s || item.stone || 0, metal: m || item.metal || 0 };
         this.hp = 1;
         this.bobPhase = Math.random() * Math.PI * 2;
     }
-    getInteractionPrompt(keyLabel) {
-        return `[${keyLabel}] Recoger ${this.item.name}`;
-    }
-    interact(actor) {
-        actor.pickup(this);
-    }
+    getInteractionPrompt(keyLabel) { return `[${keyLabel}] Recoger ${this.item.name}`; }
+    interact(actor) { actor.pickup(this); }
     draw(cx) {
         this.bobPhase += 0.06;
         const bobY = Math.sin(this.bobPhase) * 4;
-
         cx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-        cx.beginPath();
-        cx.ellipse(this.x, this.y + 12, 13, 6, 0, 0, Math.PI * 2);
-        cx.fill();
-
-        const glowSprite = SpriteCache.getInstance().getGlow(this.item.color, 26);
-        cx.drawImage(glowSprite, this.x - 26, this.y + bobY - 26);
-
+        cx.beginPath(); cx.ellipse(this.x, this.y + 12, 13, 6, 0, 0, Math.PI * 2); cx.fill();
+        cx.drawImage(SpriteCache.getInstance().getGlow(this.item.color, 26), this.x - 26, this.y + bobY - 26);
         cx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-        cx.beginPath();
-        cx.arc(this.x, this.y + bobY, this.radius, 0, Math.PI * 2);
-        cx.fill();
-
-        cx.strokeStyle = this.item.color;
-        cx.lineWidth = 2.5;
-        cx.stroke();
-
-        cx.font = '15px sans-serif';
-        cx.textAlign = 'center';
-        cx.textBaseline = 'middle';
+        cx.beginPath(); cx.arc(this.x, this.y + bobY, this.radius, 0, Math.PI * 2); cx.fill();
+        cx.strokeStyle = this.item.color; cx.lineWidth = 2.5; cx.stroke();
+        cx.font = '15px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
         cx.fillText(this.item.icon, this.x, this.y + bobY + 1);
     }
 }
 
+/** MODELO 7/10: Vehicle */
 class Vehicle extends AbstractActor {
     constructor(x, y, angle, variant = 'CAR') {
         super(x, y, variant === 'MOTO' ? 24 : 36, 'VEHICLE');
@@ -2110,20 +1545,14 @@ class Vehicle extends AbstractActor {
         this.rollAngle = 0;
         this.exhaustTimer = 0;
         this.driver = null;
-        this.bodyColor = variant === 'MOTO'
-            ? '#f59e0b'
-            : ['#2563eb', '#dc2626', '#059669', '#7c3aed'][MathU.randInt(0, 3)];
+        this.bodyColor = variant === 'MOTO' ? '#f59e0b' : ['#2563eb', '#dc2626', '#059669', '#7c3aed'][MathU.randInt(0, 3)];
     }
-    getInteractionPrompt(keyLabel) {
-        return `[${keyLabel}] Conducir ${this.name}`;
-    }
+    getInteractionPrompt(keyLabel) { return `[${keyLabel}] Conducir ${this.name}`; }
     interact(actor) {
         if (this.driver) return;
         actor.vehicle = this;
         this.driver = actor;
-        if (!actor.isBot) {
-            Bus.emit('VEHICLE_ENTERED', this);
-        }
+        if (!actor.isBot) Bus.emit('VEHICLE_ENTERED', this);
     }
     update(dt, model) {
         const fx = Math.cos(this.angle);
@@ -2133,13 +1562,10 @@ class Vehicle extends AbstractActor {
 
         let forwardVel = this.vx * fx + this.vy * fy;
         let lateralVel = this.vx * rx + this.vy * ry;
-
         const biome = IslandGeography.getBiomeAt(this.x, this.y);
         const onIce = biome.id === 'SNOW';
 
-        let throttle = 0;
-        let steer = 0;
-
+        let throttle = 0, steer = 0;
         if (this.driver) {
             throttle = (InputController.keys[Keybinds.up] ? 1 : 0) - (InputController.keys[Keybinds.down] ? 1 : 0);
             steer = (InputController.keys[Keybinds.right] ? 1 : 0) - (InputController.keys[Keybinds.left] ? 1 : 0);
@@ -2148,7 +1574,6 @@ class Vehicle extends AbstractActor {
                 const accel = this.variant === 'MOTO' ? 1400 : 1120;
                 forwardVel += throttle * accel * dt;
                 this.fuel = Math.max(0, this.fuel - 2.1 * dt);
-
                 this.exhaustTimer -= dt;
                 if (this.exhaustTimer <= 0) {
                     this.exhaustTimer = 0.08;
@@ -2180,9 +1605,6 @@ class Vehicle extends AbstractActor {
                 model.skidMarks.push({ x: rearX + rx * 18, y: rearY + ry * 18, angle: this.angle, life: 1.0 });
                 model.skidMarks.push({ x: rearX - rx * 18, y: rearY - ry * 18, angle: this.angle, life: 1.0 });
             }
-            if (Math.random() < 0.4) {
-                Bus.emit('SPAWN_PARTICLES', { x: rearX, y: rearY, color: 'rgba(226, 232, 240, 0.5)', count: 1 });
-            }
         }
 
         const nfx = Math.cos(this.angle);
@@ -2204,10 +1626,8 @@ class Vehicle extends AbstractActor {
                     if (MathU.dist(this.x, this.y, p.x, p.y) < this.radius + p.radius + 6) {
                         const ramDmg = Math.round((totalSpd / this.maxSpeed) * 65);
                         p.takeDamage(ramDmg, this.driver, false, model);
-                        p.vx += this.vx * 1.1;
-                        p.vy += this.vy * 1.1;
-                        this.vx *= 0.72;
-                        this.vy *= 0.72;
+                        p.vx += this.vx * 1.1; p.vy += this.vy * 1.1;
+                        this.vx *= 0.72; this.vy *= 0.72;
                     }
                 }
             }
@@ -2228,103 +1648,52 @@ class Vehicle extends AbstractActor {
             const toCenter = MathU.angle(this.x, this.y, CENTER, CENTER);
             this.x += Math.cos(toCenter) * 14;
             this.y += Math.sin(toCenter) * 14;
-            this.vx *= 0.4;
-            this.vy *= 0.4;
+            this.vx *= 0.4; this.vy *= 0.4;
         }
-
         model.spatialHash.query(this.x, this.y, 240, e => {
             if (e.type === 'HOUSE') {
                 for (let i = 0; i < e.walls.length; i++) {
                     const w = e.walls[i];
                     if (w.hp > 0 && PhysicsEngine.resolveCircleAABB(this, w.x, w.y, w.w, w.h)) {
-                        this.vx *= 0.65;
-                        this.vy *= 0.65;
+                        this.vx *= 0.65; this.vy *= 0.65;
                     }
                 }
                 return;
             }
             if (e.solid && PhysicsEngine.resolveCircleCircle(this, e.x, e.y, e.radius, 0.25)) {
-                if (Math.hypot(this.vx, this.vy) > 360) {
-                    e.takeDamage(35, false, model);
-                }
+                if (Math.hypot(this.vx, this.vy) > 360) e.takeDamage(35, false, model);
             }
         });
     }
     draw(cx) {
         cx.save();
         cx.translate(this.x, this.y);
-
         cx.save();
         cx.translate(SUN.dx * 0.75, SUN.dy * 0.75);
         cx.rotate(this.angle);
         cx.fillStyle = 'rgba(0, 0, 0, 0.34)';
-        if (this.variant === 'MOTO') {
-            cx.beginPath();
-            cx.roundRect(-22, -10, 44, 20, 8);
-            cx.fill();
-        } else {
-            cx.beginPath();
-            cx.roundRect(-45, -23, 90, 46, 11);
-            cx.fill();
-        }
+        if (this.variant === 'MOTO') { cx.beginPath(); cx.roundRect(-22, -10, 44, 20, 8); cx.fill(); }
+        else { cx.beginPath(); cx.roundRect(-45, -23, 90, 46, 11); cx.fill(); }
         cx.restore();
 
         cx.rotate(this.angle);
-
         if (this.driver && this.fuel > 0 && SpriteCache.getInstance().headlight) {
             cx.drawImage(SpriteCache.getInstance().headlight, 35, -65);
         }
-
         if (this.variant === 'MOTO') {
-            cx.fillStyle = '#090d16';
-            cx.fillRect(-26, -6, 14, 12);
-            cx.fillRect(14, -6, 14, 12);
-            cx.fillStyle = this.bodyColor;
-            cx.beginPath();
-            cx.roundRect(-20, -9 + this.rollAngle * 14, 40, 18, 7);
-            cx.fill();
-            cx.strokeStyle = 'rgba(255,255,255,0.3)';
-            cx.lineWidth = 1.5;
-            cx.stroke();
-            cx.strokeStyle = '#e2e8f0';
-            cx.lineWidth = 3;
-            cx.beginPath();
-            cx.moveTo(10, -15);
-            cx.lineTo(10, 15);
-            cx.stroke();
+            cx.fillStyle = '#090d16'; cx.fillRect(-26, -6, 14, 12); cx.fillRect(14, -6, 14, 12);
+            cx.fillStyle = this.bodyColor; cx.beginPath(); cx.roundRect(-20, -9 + this.rollAngle * 14, 40, 18, 7); cx.fill();
+            cx.strokeStyle = '#e2e8f0'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(10, -15); cx.lineTo(10, 15); cx.stroke();
         } else {
             cx.fillStyle = '#090d16';
-            cx.fillRect(-34, -27, 18, 7);
-            cx.fillRect(16, -27, 18, 7);
-            cx.fillRect(-34, 20, 18, 7);
-            cx.fillRect(16, 20, 18, 7);
-
+            cx.fillRect(-34, -27, 18, 7); cx.fillRect(16, -27, 18, 7);
+            cx.fillRect(-34, 20, 18, 7); cx.fillRect(16, 20, 18, 7);
             cx.fillStyle = this.bodyColor;
-            cx.beginPath();
-            cx.roundRect(-44, -22 + this.rollAngle * 16, 88, 44, 10);
-            cx.fill();
-            cx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-            cx.lineWidth = 2;
-            cx.stroke();
-
-            cx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-            cx.fillRect(-40, -4 + this.rollAngle * 16, 80, 8);
-
-            cx.fillStyle = '#0f172a';
-            cx.beginPath();
-            cx.roundRect(-14, -17 + this.rollAngle * 16, 34, 34, 6);
-            cx.fill();
-            cx.fillStyle = '#bae6fd';
-            cx.beginPath();
-            cx.roundRect(6, -15 + this.rollAngle * 16, 12, 30, 4);
-            cx.fill();
-
-            cx.fillStyle = '#fef08a';
-            cx.fillRect(40, -17, 4, 8);
-            cx.fillRect(40, 9, 4, 8);
-            cx.fillStyle = '#ef4444';
-            cx.fillRect(-44, -17, 3, 8);
-            cx.fillRect(-44, 9, 3, 8);
+            cx.beginPath(); cx.roundRect(-44, -22 + this.rollAngle * 16, 88, 44, 10); cx.fill();
+            cx.fillStyle = '#0f172a'; cx.beginPath(); cx.roundRect(-14, -17 + this.rollAngle * 16, 34, 34, 6); cx.fill();
+            cx.fillStyle = '#bae6fd'; cx.beginPath(); cx.roundRect(6, -15 + this.rollAngle * 16, 12, 30, 4); cx.fill();
+            cx.fillStyle = '#fef08a'; cx.fillRect(40, -17, 4, 8); cx.fillRect(40, 9, 4, 8);
+            cx.fillStyle = '#ef4444'; cx.fillRect(-44, -17, 3, 8); cx.fillRect(-44, 9, 3, 8);
         }
         cx.restore();
     }
@@ -2339,6 +1708,7 @@ class Vehicle extends AbstractActor {
     }
 }
 
+/** MODELO 8/10: Character */
 class Character extends AbstractActor {
     constructor(x, y, isBot = true, name = 'Bot', skinObj = SKIN_COLORS[0], pickaxeStyle = 'CLASSIC', aiStrategy = null) {
         super(x, y, 20, isBot ? 'BOT' : 'PLAYER');
@@ -2351,10 +1721,7 @@ class Character extends AbstractActor {
         this.shield = 0;
         this.maxShield = 100;
 
-        this.inventory = [
-            { item: ITEMS.PICKAXE, ammo: 0 },
-            null, null, null, null, null
-        ];
+        this.inventory = [{ item: ITEMS.PICKAXE, ammo: 0 }, null, null, null, null, null];
         this.activeSlot = 0;
         this.mats = { wood: 0, stone: 0, metal: 0 };
         this.ammo = 0;
@@ -2391,12 +1758,8 @@ class Character extends AbstractActor {
         this.reloading = false;
         this.actionTimer = 0;
         if (model) model.buildMode = null;
-
-        if (this.inventory[idx]) {
-            this.activeSlot = idx;
-        } else {
-            this.fallbackToValidSlot();
-        }
+        if (this.inventory[idx]) this.activeSlot = idx;
+        else this.fallbackToValidSlot();
         if (!this.isBot) Bus.emit('INVENTORY_UPDATED', this);
     }
 
@@ -2425,7 +1788,6 @@ class Character extends AbstractActor {
         if (this.hp <= 0) return true;
         let remaining = amt;
         const hadShield = this.shield > 0;
-
         if (this.shield > 0) {
             const absorbed = Math.min(this.shield, remaining);
             this.shield -= absorbed;
@@ -2433,10 +1795,7 @@ class Character extends AbstractActor {
         }
         this.hp = Math.max(0, this.hp - remaining);
 
-        if (attacker && !attacker.isBot) {
-            attacker.damageDealt += Math.round(amt);
-        }
-
+        if (attacker && !attacker.isBot) attacker.damageDealt += Math.round(amt);
         const dmgColor = isCrit ? '#ef4444' : (hadShield && remaining === 0 ? '#38bdf8' : '#fde047');
         Bus.emit('DAMAGE_POPUP', { x: this.x, y: this.y, val: amt, color: dmgColor });
         Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: hadShield ? '#38bdf8' : '#ef4444', count: 8 });
@@ -2446,9 +1805,7 @@ class Character extends AbstractActor {
             this.target = attacker;
             if (this.mats.wood >= 10 && Math.random() < this.aiStrategy.buildProb && performance.now() - this.lastShot > 350) {
                 const angToAttacker = MathU.angle(this.x, this.y, attacker.x, attacker.y);
-                const wx = this.x + Math.cos(angToAttacker) * 50;
-                const wy = this.y + Math.sin(angToAttacker) * 50;
-                model.addEntity(EntityFactory.createStructure(wx, wy, angToAttacker + Math.PI / 2, 'WALL'));
+                model.addEntity(EntityFactory.createStructure(this.x + Math.cos(angToAttacker) * 50, this.y + Math.sin(angToAttacker) * 50, angToAttacker + Math.PI / 2, 'WALL'));
                 this.mats.wood -= 10;
             }
         }
@@ -2466,16 +1823,12 @@ class Character extends AbstractActor {
 
     update(dt, model) {
         if (this.hp <= 0) return;
-
-        if (this.swingTimer > 0) {
-            this.swingTimer = Math.max(0, this.swingTimer - dt * 4.5);
-        }
+        if (this.swingTimer > 0) this.swingTimer = Math.max(0, this.swingTimer - dt * 4.5);
 
         if (this.reloading) {
             const slot = this.inventory[this.activeSlot];
-            if (!slot || slot.item.type !== 'RANGED') {
-                this.reloading = false;
-            } else if (performance.now() - this.reloadStart >= this.reloadDuration) {
+            if (!slot || slot.item.type !== 'RANGED') this.reloading = false;
+            else if (performance.now() - this.reloadStart >= this.reloadDuration) {
                 const needed = slot.item.mag - slot.ammo;
                 const toLoad = Math.min(needed, this.ammo);
                 slot.ammo += toLoad;
@@ -2486,67 +1839,22 @@ class Character extends AbstractActor {
         }
 
         if (this.vehicle) {
-            if (!this.isBot && InputController.keys[Keybinds.interact]) {
-                InputController.keys[Keybinds.interact] = false;
-                this.vehicle.driver = null;
-                this.vehicle = null;
-                this.x += 55;
-                Bus.emit('VEHICLE_EXITED');
-            }
+            if (!this.isBot) VehicleController.handleDriverExit(this);
             return;
         }
 
-        let dirX = 0;
-        let dirY = 0;
+        let dirX = 0, dirY = 0;
         let maxSpd = this.baseSpeed;
 
         if (!this.isBot) {
-            if (InputController.keys['shift']) maxSpd *= 1.38;
-            if (InputController.keys[Keybinds.up]) dirY -= 1;
-            if (InputController.keys[Keybinds.down]) dirY += 1;
-            if (InputController.keys[Keybinds.left]) dirX -= 1;
-            if (InputController.keys[Keybinds.right]) dirX += 1;
+            const moveVec = ExplorationController.getMovementVector();
+            dirX = moveVec.dirX;
+            dirY = moveVec.dirY;
+            if (moveVec.sprinting) maxSpd *= 1.38;
 
             InputController.updateWorldMouse(model.camera);
             this.angle = MathU.angle(this.x, this.y, InputController.mouse.worldX, InputController.mouse.worldY);
-
-            if (InputController.keys[Keybinds.drop]) {
-                InputController.keys[Keybinds.drop] = false;
-                if (this.activeSlot !== 0 && this.inventory[this.activeSlot]) {
-                    model.addEntity(EntityFactory.createLoot(
-                        this.x + Math.cos(this.angle) * 35,
-                        this.y + Math.sin(this.angle) * 35,
-                        this.inventory[this.activeSlot].item
-                    ));
-                    this.inventory[this.activeSlot] = null;
-                    this.fallbackToValidSlot();
-                }
-            }
-
-            if (InputController.keys[Keybinds.reload]) {
-                InputController.keys[Keybinds.reload] = false;
-                this.startReload();
-            }
-
-            if (InputController.keys[Keybinds.wall]) {
-                InputController.keys[Keybinds.wall] = false;
-                model.buildMode = model.buildMode === 'WALL' ? null : 'WALL';
-            }
-            if (InputController.keys[Keybinds.stair]) {
-                InputController.keys[Keybinds.stair] = false;
-                model.buildMode = model.buildMode === 'STAIR' ? null : 'STAIR';
-            }
-            if (InputController.keys[Keybinds.cone]) {
-                InputController.keys[Keybinds.cone] = false;
-                model.buildMode = model.buildMode === 'CONE' ? null : 'CONE';
-            }
-
-            if (InputController.mouse.down) {
-                if (model.buildMode) this.placeStructure(model);
-                else this.useItem(model);
-            } else {
-                this.actionTimer = 0;
-            }
+            CombatController.processPlayerActions(this, model);
         } else if (this.aiStrategy) {
             this.aiStrategy.execute(this, dt, model);
             const distToTarget = MathU.dist(this.x, this.y, this.moveTarget.x, this.moveTarget.y);
@@ -2567,7 +1875,6 @@ class Character extends AbstractActor {
             this.vx += (dirX / mag) * accel * dt;
             this.vy += (dirY / mag) * accel * dt;
         }
-
         const friction = Math.pow(onIce ? 0.045 : 0.0018, dt);
         this.vx *= friction;
         this.vy *= friction;
@@ -2586,7 +1893,7 @@ class Character extends AbstractActor {
         this.y = MathU.clamp(this.y, 80, WORLD_SIZE - 80);
 
         if (!this.isBot || ((this.botIndex + model.frameIndex) % 3 === 0)) {
-            this.handleInteractions(model);
+            ExplorationController.scanInteractions(this, model);
         }
 
         const distStorm = MathU.dist(this.x, this.y, model.storm.x, model.storm.y);
@@ -2610,9 +1917,7 @@ class Character extends AbstractActor {
                 }
                 return;
             }
-            if (e.solid) {
-                PhysicsEngine.resolveCircleCircle(this, e.x, e.y, e.radius, 0);
-            }
+            if (e.solid) PhysicsEngine.resolveCircleCircle(this, e.x, e.y, e.radius, 0);
         });
         for (let i = 0; i < model.vehicles.length; i++) {
             const v = model.vehicles[i];
@@ -2622,70 +1927,9 @@ class Character extends AbstractActor {
         }
     }
 
-    handleInteractions(model) {
-        let bestTarget = null;
-        let bestDist = 74;
-
-        model.spatialHash.query(this.x, this.y, 200, e => {
-            if (e instanceof AbstractInteractable && e.hp > 0 && !e.opened) {
-                const d = MathU.dist(this.x, this.y, e.x, e.y);
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestTarget = e;
-                }
-            } else if (e.type === 'HOUSE' && e.door && e.door.hp > 0) {
-                const d = MathU.dist(this.x, this.y, e.door.x + e.door.w / 2, e.door.y + e.door.h / 2);
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestTarget = { type: 'DOOR', door: e.door };
-                }
-            }
-        });
-
-        if (!this.isBot) {
-            for (let i = 0; i < model.vehicles.length; i++) {
-                const v = model.vehicles[i];
-                if (!v.driver) {
-                    const d = MathU.dist(this.x, this.y, v.x, v.y);
-                    if (d < bestDist + 14) {
-                        bestDist = d;
-                        bestTarget = v;
-                    }
-                }
-            }
-
-            if (bestTarget) {
-                const keyLabel = Keybinds.interact.toUpperCase();
-                const promptText = bestTarget.type === 'DOOR'
-                    ? `[${keyLabel}] ${bestTarget.door.open ? 'Cerrar' : 'Abrir'} Puerta`
-                    : bestTarget.getInteractionPrompt(keyLabel);
-
-                Bus.emit('INTERACTION_PROMPT', promptText);
-
-                if (InputController.keys[Keybinds.interact]) {
-                    InputController.keys[Keybinds.interact] = false;
-                    if (bestTarget.type === 'DOOR') bestTarget.door.open = !bestTarget.door.open;
-                    else {
-                        bestTarget.interact(this, model);
-                        if (bestTarget instanceof Vehicle) model.buildMode = null;
-                    }
-                }
-            } else {
-                Bus.emit('INTERACTION_PROMPT', null);
-            }
-        } else if (bestTarget) {
-            if (bestTarget.type === 'DOOR' && !bestTarget.door.open) {
-                bestTarget.door.open = true;
-            } else if (bestTarget instanceof AbstractInteractable) {
-                bestTarget.interact(this, model);
-            }
-        }
-    }
-
     pickup(loot) {
-        if (loot.item.type === 'AMMO') {
-            this.ammo += loot.item.amount;
-        } else if (loot.item.type === 'MATS') {
+        if (loot.item.type === 'AMMO') this.ammo += loot.item.amount;
+        else if (loot.item.type === 'MATS') {
             this.mats.wood += loot.mats.wood;
             this.mats.stone += loot.mats.stone;
             this.mats.metal += loot.mats.metal;
@@ -2697,9 +1941,7 @@ class Character extends AbstractActor {
                     this.ammo += loot.item.mag;
                     if (this.isBot || this.activeSlot === 0) this.activeSlot = emptyIdx;
                 }
-            } else {
-                return;
-            }
+            } else return;
         }
         loot.hp = 0;
         if (!this.isBot) Bus.emit('INVENTORY_UPDATED', this);
@@ -2708,16 +1950,12 @@ class Character extends AbstractActor {
     placeStructure(model) {
         const now = performance.now();
         if (now - this.lastShot < 180) return;
-
         const type = model.buildMode;
         const matKey = type === 'WALL' ? 'wood' : (type === 'STAIR' ? 'stone' : 'metal');
         if (this.mats[matKey] < 10) return;
 
         const snapAngle = Math.round(this.angle / (Math.PI / 4)) * (Math.PI / 4);
-        const bx = this.x + Math.cos(snapAngle) * 64;
-        const by = this.y + Math.sin(snapAngle) * 64;
-
-        model.addEntity(EntityFactory.createStructure(bx, by, snapAngle + Math.PI / 2, type));
+        model.addEntity(EntityFactory.createStructure(this.x + Math.cos(snapAngle) * 64, this.y + Math.sin(snapAngle) * 64, snapAngle + Math.PI / 2, type));
         this.mats[matKey] -= 10;
         this.lastShot = now;
         if (!this.isBot) Bus.emit('INVENTORY_UPDATED', this);
@@ -2740,7 +1978,6 @@ class Character extends AbstractActor {
             return;
         }
         this.actionTimer = 0;
-
         if (now - this.lastShot < w.delay) return;
 
         if (w.type === 'RANGED') {
@@ -2751,7 +1988,6 @@ class Character extends AbstractActor {
                 return;
             }
             slot.ammo--;
-
             const rec = w.recoil || 120;
             this.vx -= Math.cos(this.angle) * rec;
             this.vy -= Math.sin(this.angle) * rec;
@@ -2759,18 +1995,13 @@ class Character extends AbstractActor {
             const muzzleX = this.x + Math.cos(this.angle) * 36;
             const muzzleY = this.y + Math.sin(this.angle) * 36;
             Bus.emit('SPAWN_PARTICLES', { x: muzzleX, y: muzzleY, color: '#fef08a', count: 4 });
-            model.casings.push(new ShellCasing(
-                this.x + Math.cos(this.angle) * 18,
-                this.y + Math.sin(this.angle) * 18,
-                this.angle + Math.PI / 2
-            ));
+            model.casings.push(new ShellCasing(this.x + Math.cos(this.angle) * 18, this.y + Math.sin(this.angle) * 18, this.angle + Math.PI / 2));
 
             const pellets = w.pellets || 1;
             for (let i = 0; i < pellets; i++) {
                 const spreadAngle = this.angle + (Math.random() - 0.5) * w.spread;
                 model.projectiles.push(new Projectile(muzzleX, muzzleY, spreadAngle, w, this));
             }
-
             if (slot.ammo === 0 && this.ammo > 0) this.startReload();
             if (!this.isBot) Bus.emit('INVENTORY_UPDATED', this);
         } else if (w.type === 'MELEE') {
@@ -2782,19 +2013,16 @@ class Character extends AbstractActor {
             for (const p of model.players) {
                 if (p !== this && p.hp > 0 && MathU.dist(hitX, hitY, p.x, p.y) < w.range) {
                     p.takeDamage(w.damage, this, false, model);
-                    p.vx += Math.cos(this.angle) * 260;
-                    p.vy += Math.sin(this.angle) * 260;
+                    p.vx += Math.cos(this.angle) * 260; p.vy += Math.sin(this.angle) * 260;
                 }
             }
             model.spatialHash.query(hitX, hitY, 200, e => {
                 if (e.type === 'HOUSE') {
                     for (let i = 0; i < e.walls.length; i++) {
                         const wall = e.walls[i];
-                        if (wall.hp > 0 && hitX > wall.x - 16 && hitX < wall.x + wall.w + 16 &&
-                            hitY > wall.y - 16 && hitY < wall.y + wall.h + 16) {
+                        if (wall.hp > 0 && hitX > wall.x - 16 && hitX < wall.x + wall.w + 16 && hitY > wall.y - 16 && hitY < wall.y + wall.h + 16) {
                             wall.hp -= w.damage;
                             Bus.emit('DAMAGE_POPUP', { x: hitX, y: hitY, val: w.damage, color: '#fde047' });
-                            Bus.emit('SPAWN_PARTICLES', { x: hitX, y: hitY, color: wall.c, count: 7 });
                             if (e.matType === 'WOOD') this.mats.wood += 8;
                             else if (e.matType === 'STONE') this.mats.stone += 8;
                             else this.mats.metal += 8;
@@ -2814,19 +2042,7 @@ class Character extends AbstractActor {
                 }
                 return false;
             });
-
-            for (const v of model.vehicles) {
-                if (MathU.dist(hitX, hitY, v.x, v.y) < w.range + 15) {
-                    v.hp -= w.damage;
-                    Bus.emit('DAMAGE_POPUP', { x: hitX, y: hitY, val: w.damage, color: '#fde047' });
-                    Bus.emit('SPAWN_PARTICLES', { x: hitX, y: hitY, color: '#38bdf8', count: 6 });
-                    this.mats.metal += 10;
-                    if (!this.isBot) Bus.emit('INVENTORY_UPDATED', this);
-                    break;
-                }
-            }
         }
-
         this.lastShot = now;
     }
 
@@ -2836,34 +2052,23 @@ class Character extends AbstractActor {
         if (model) {
             model.alive = Math.max(0, model.alive - 1);
             Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: this.color, count: 20 });
-
             if (this.mats.wood > 0 || this.mats.stone > 0 || this.mats.metal > 0) {
                 model.addEntity(EntityFactory.createLoot(this.x, this.y, ITEMS.MATS_WOOD, this.mats.wood, this.mats.stone, this.mats.metal));
             }
             for (let i = 1; i < 6; i++) {
                 if (this.inventory[i]) {
-                    model.addEntity(EntityFactory.createLoot(
-                        this.x + MathU.rand(-28, 28),
-                        this.y + MathU.rand(-28, 28),
-                        this.inventory[i].item
-                    ));
+                    model.addEntity(EntityFactory.createLoot(this.x + MathU.rand(-28, 28), this.y + MathU.rand(-28, 28), this.inventory[i].item));
                 }
             }
-
-            if (!this.isBot && model.state === 'PLAYING') {
-                Bus.emit('PLAYER_ELIMINATED');
-            } else if (model.state === 'PLAYING' && model.alive === 1 && model.myPlayer && model.myPlayer.hp > 0) {
-                Bus.emit('PLAYER_VICTORY');
-            }
+            if (!this.isBot && model.state === 'PLAYING') Bus.emit('PLAYER_ELIMINATED');
+            else if (model.state === 'PLAYING' && model.alive === 1 && model.myPlayer && model.myPlayer.hp > 0) Bus.emit('PLAYER_VICTORY');
         }
     }
 
     draw(cx) {
         if (this.vehicle) return;
-
         cx.save();
         cx.translate(this.x, this.y);
-
         cx.font = '800 13px Inter, -apple-system, sans-serif';
         cx.textAlign = 'center';
         cx.fillStyle = 'rgba(0, 0, 0, 0.9)';
@@ -2874,131 +2079,43 @@ class Character extends AbstractActor {
         if (this.isBot && (this.hp < 100 || this.shield > 0)) {
             cx.fillStyle = 'rgba(0, 0, 0, 0.7)';
             cx.fillRect(-22, -26, 44, 5);
-            if (this.shield > 0) {
-                cx.fillStyle = '#38bdf8';
-                cx.fillRect(-22, -26, (this.shield / 100) * 44, 5);
-            } else {
-                cx.fillStyle = '#4ade80';
-                cx.fillRect(-22, -26, (this.hp / 100) * 44, 5);
-            }
-        }
-
-        if (this.reloading || this.actionTimer > 0) {
-            const pct = this.reloading
-                ? MathU.clamp((performance.now() - this.reloadStart) / this.reloadDuration, 0, 1)
-                : MathU.clamp((performance.now() - this.actionTimer) / (this.getWeapon().time || 1500), 0, 1);
-            cx.strokeStyle = this.reloading ? '#facc15' : '#4ade80';
-            cx.lineWidth = 3.5;
-            cx.beginPath();
-            cx.arc(0, 0, this.radius + 9, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
-            cx.stroke();
+            cx.fillStyle = this.shield > 0 ? '#38bdf8' : '#4ade80';
+            cx.fillRect(-22, -26, ((this.shield > 0 ? this.shield : this.hp) / 100) * 44, 5);
         }
 
         cx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-        cx.beginPath();
-        cx.ellipse(SUN.dx * 0.65, SUN.dy * 0.65, this.radius + 3, this.radius * 0.85, 0.4, 0, Math.PI * 2);
-        cx.fill();
-
-        cx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-        cx.beginPath();
-        cx.arc(2, 3, this.radius, 0, Math.PI * 2);
-        cx.fill();
+        cx.beginPath(); cx.ellipse(SUN.dx * 0.65, SUN.dy * 0.65, this.radius + 3, this.radius * 0.85, 0.4, 0, Math.PI * 2); cx.fill();
 
         cx.rotate(this.angle);
-
-        if (this.swingTimer > 0) {
-            cx.save();
-            cx.strokeStyle = `rgba(224, 242, 254, ${this.swingTimer * 0.65})`;
-            cx.lineWidth = 6 * this.swingTimer;
-            cx.beginPath();
-            cx.arc(10, 0, 46, -0.85, 0.85);
-            cx.stroke();
-            cx.restore();
-        }
-
         cx.fillStyle = '#1e293b';
-        cx.beginPath();
-        cx.roundRect(-24, -12, 9, 24, 4);
-        cx.fill();
-        cx.strokeStyle = '#0f172a';
-        cx.lineWidth = 1.5;
-        cx.stroke();
+        cx.beginPath(); cx.roundRect(-24, -12, 9, 24, 4); cx.fill();
 
         const w = this.getWeapon();
         if (w.type === 'MELEE') {
             const pStyle = PICKAXE_STYLES[this.pickaxeStyle] || PICKAXE_STYLES.CLASSIC;
             const swingOffset = this.swingTimer > 0 ? Math.sin(this.swingTimer * Math.PI) * 1.15 : 0;
-            cx.save();
-            cx.rotate(-swingOffset);
-
-            cx.fillStyle = this.darkColor;
-            cx.beginPath();
-            cx.arc(8, 15, 7, 0, Math.PI * 2);
-            cx.fill();
-
-            cx.fillStyle = pStyle.handle;
-            cx.fillRect(8, 12, 28, 5);
-            if (pStyle.glow) {
-                cx.drawImage(SpriteCache.getInstance().getGlow(pStyle.glow, 22), 11, -8);
-            }
-            cx.fillStyle = pStyle.head;
-            cx.fillRect(30, -2, 6, 32);
-            cx.fillStyle = pStyle.edge;
-            cx.fillRect(34, -2, 2.5, 32);
+            cx.save(); cx.rotate(-swingOffset);
+            cx.fillStyle = pStyle.handle; cx.fillRect(8, 12, 28, 5);
+            cx.fillStyle = pStyle.head; cx.fillRect(30, -2, 6, 32);
             cx.restore();
         } else if (w.type === 'RANGED') {
-            cx.fillStyle = this.darkColor;
-            cx.beginPath();
-            cx.arc(15, -10, 6.5, 0, Math.PI * 2);
-            cx.arc(8, 13, 6.5, 0, Math.PI * 2);
-            cx.fill();
-
-            cx.fillStyle = '#0f172a';
-            cx.fillRect(10, 5, 32, 7);
-            cx.fillStyle = w.color;
-            cx.fillRect(16, 6, 16, 5);
-            cx.fillStyle = '#94a3b8';
-            cx.fillRect(38, 6.5, 6, 4);
+            cx.fillStyle = '#0f172a'; cx.fillRect(10, 5, 32, 7);
+            cx.fillStyle = w.color; cx.fillRect(16, 6, 16, 5);
         } else {
-            cx.fillStyle = this.darkColor;
-            cx.beginPath();
-            cx.arc(13, -11, 6, 0, Math.PI * 2);
-            cx.arc(13, 11, 6, 0, Math.PI * 2);
-            cx.fill();
-
-            cx.fillStyle = w.color;
-            cx.beginPath();
-            cx.arc(20, 0, 7.5, 0, Math.PI * 2);
-            cx.fill();
-            cx.strokeStyle = '#ffffff';
-            cx.lineWidth = 1.5;
-            cx.stroke();
+            cx.fillStyle = w.color; cx.beginPath(); cx.arc(20, 0, 7.5, 0, Math.PI * 2); cx.fill();
         }
 
         cx.fillStyle = this.darkColor;
-        cx.beginPath();
-        cx.ellipse(0, 0, this.radius * 0.92, this.radius * 1.12, 0, 0, Math.PI * 2);
-        cx.fill();
-
+        cx.beginPath(); cx.ellipse(0, 0, this.radius * 0.92, this.radius * 1.12, 0, 0, Math.PI * 2); cx.fill();
         cx.fillStyle = this.color;
-        cx.beginPath();
-        cx.arc(0, 0, this.radius * 0.88, 0, Math.PI * 2);
-        cx.fill();
-        cx.strokeStyle = '#0f172a';
-        cx.lineWidth = 2.2;
-        cx.stroke();
-
-        cx.fillStyle = '#0f172a';
-        cx.beginPath();
-        cx.roundRect(5, -8, 10, 16, 4);
-        cx.fill();
-        cx.fillStyle = 'rgba(186, 230, 253, 0.45)';
-        cx.fillRect(10, -6, 3, 12);
-
+        cx.beginPath(); cx.arc(0, 0, this.radius * 0.88, 0, Math.PI * 2); cx.fill();
+        cx.strokeStyle = '#0f172a'; cx.lineWidth = 2.2; cx.stroke();
+        cx.fillStyle = '#0f172a'; cx.beginPath(); cx.roundRect(5, -8, 10, 16, 4); cx.fill();
         cx.restore();
     }
 }
 
+/** MODELO 9/10: Projectile */
 class Projectile {
     constructor(x, y, angle, weapon, owner) {
         this.x = x;
@@ -3016,7 +2133,6 @@ class Projectile {
         const totalDx = this.vx * dt;
         const totalDy = this.vy * dt;
         const stepLen = Math.hypot(totalDx, totalDy);
-
         const subSteps = Math.max(1, Math.ceil(stepLen / 8));
         const stepDx = totalDx / subSteps;
         const stepDy = totalDy / subSteps;
@@ -3040,17 +2156,6 @@ class Projectile {
                         if (w.hp > 0 && this.x > w.x && this.x < w.x + w.w && this.y > w.y && this.y < w.y + w.h) {
                             w.hp -= this.weapon.damage;
                             Bus.emit('DAMAGE_POPUP', { x: this.x, y: this.y, val: this.weapon.damage, color: '#fde047' });
-                            Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: w.c, count: 6 });
-                            hitSolid = true;
-                            return true;
-                        }
-                    }
-                    if (e.door && e.door.hp > 0 && !e.door.open) {
-                        const d = e.door;
-                        if (this.x > d.x && this.x < d.x + d.w && this.y > d.y && this.y < d.y + d.h) {
-                            d.hp -= this.weapon.damage;
-                            Bus.emit('DAMAGE_POPUP', { x: this.x, y: this.y, val: this.weapon.damage, color: '#fde047' });
-                            Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: '#d97706', count: 6 });
                             hitSolid = true;
                             return true;
                         }
@@ -3059,16 +2164,12 @@ class Projectile {
                 }
                 if (e.solid && MathU.dist(this.x, this.y, e.x, e.y) < e.radius + 4) {
                     e.takeDamage(this.weapon.damage, false, model);
-                    Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: '#cbd5e1', count: 5 });
                     hitSolid = true;
                     return true;
                 }
                 return false;
             });
-            if (hitSolid) {
-                this.active = false;
-                return;
-            }
+            if (hitSolid) { this.active = false; return; }
 
             for (let i = 0; i < model.vehicles.length; i++) {
                 const v = model.vehicles[i];
@@ -3076,7 +2177,6 @@ class Projectile {
                     if (MathU.dist(this.x, this.y, v.x, v.y) < v.radius + 6) {
                         v.hp -= this.weapon.damage;
                         Bus.emit('DAMAGE_POPUP', { x: this.x, y: this.y, val: this.weapon.damage, color: '#fde047' });
-                        Bus.emit('SPAWN_PARTICLES', { x: this.x, y: this.y, color: '#38bdf8', count: 6 });
                         this.active = false;
                         return;
                     }
@@ -3107,71 +2207,43 @@ class Projectile {
         cx.moveTo(this.x, this.y);
         cx.lineTo(this.x - Math.cos(this.angle) * 32, this.y - Math.sin(this.angle) * 32);
         cx.stroke();
-
         cx.fillStyle = '#fef9c3';
-        cx.beginPath();
-        cx.arc(this.x, this.y, 3.5, 0, Math.PI * 2);
-        cx.fill();
+        cx.beginPath(); cx.arc(this.x, this.y, 3.5, 0, Math.PI * 2); cx.fill();
     }
 }
 
 class ShellCasing {
     constructor(x, y, ejectAngle) {
-        this.x = x;
-        this.y = y;
+        this.x = x; this.y = y;
         const spd = MathU.rand(55, 115);
         const a = ejectAngle + MathU.rand(-0.35, 0.35);
-        this.vx = Math.cos(a) * spd;
-        this.vy = Math.sin(a) * spd;
-        this.rot = Math.random() * Math.PI * 2;
-        this.vRot = MathU.rand(-14, 14);
+        this.vx = Math.cos(a) * spd; this.vy = Math.sin(a) * spd;
+        this.rot = Math.random() * Math.PI * 2; this.vRot = MathU.rand(-14, 14);
         this.life = 1.4;
     }
     update(dt) {
-        this.x += this.vx * dt;
-        this.y += this.vy * dt;
-        this.vx *= Math.pow(0.05, dt);
-        this.vy *= Math.pow(0.05, dt);
-        this.rot += this.vRot * dt;
-        this.vRot *= Math.pow(0.05, dt);
-        this.life -= dt;
+        this.x += this.vx * dt; this.y += this.vy * dt;
+        this.vx *= Math.pow(0.05, dt); this.vy *= Math.pow(0.05, dt);
+        this.rot += this.vRot * dt; this.life -= dt;
     }
     draw(cx) {
         if (this.life <= 0) return;
-        cx.save();
-        cx.globalAlpha = Math.min(1, this.life);
-        cx.translate(this.x, this.y);
-        cx.rotate(this.rot);
-        cx.fillStyle = '#facc15';
-        cx.fillRect(-2.5, -1.2, 5, 2.4);
-        cx.restore();
+        cx.save(); cx.globalAlpha = Math.min(1, this.life); cx.translate(this.x, this.y); cx.rotate(this.rot);
+        cx.fillStyle = '#facc15'; cx.fillRect(-2.5, -1.2, 5, 2.4); cx.restore();
     }
 }
 
 
 class Particle {
-    constructor() {
-        this.x = 0; this.y = 0; this.color = '#fff';
-        this.vx = 0; this.vy = 0; this.life = 0; this.size = 4;
-    }
+    constructor() { this.x = 0; this.y = 0; this.color = '#fff'; this.vx = 0; this.vy = 0; this.life = 0; this.size = 4; }
     reset(x, y, color) {
-        this.x = x;
-        this.y = y;
-        this.color = color;
+        this.x = x; this.y = y; this.color = color;
         const spd = MathU.rand(45, 185);
         const ang = MathU.rand(0, Math.PI * 2);
-        this.vx = Math.cos(ang) * spd;
-        this.vy = Math.sin(ang) * spd;
-        this.life = 1.0;
-        this.size = MathU.rand(3, 6.5);
+        this.vx = Math.cos(ang) * spd; this.vy = Math.sin(ang) * spd;
+        this.life = 1.0; this.size = MathU.rand(3, 6.5);
     }
-    update(dt) {
-        this.x += this.vx * dt;
-        this.y += this.vy * dt;
-        this.vx *= 0.9;
-        this.vy *= 0.9;
-        this.life -= dt * 2.3;
-    }
+    update(dt) { this.x += this.vx * dt; this.y += this.vy * dt; this.vx *= 0.9; this.vy *= 0.9; this.life -= dt * 2.3; }
     draw(cx) {
         if (this.life <= 0) return;
         cx.globalAlpha = Math.max(0, this.life);
@@ -3182,50 +2254,64 @@ class Particle {
 }
 
 class ParticlePool {
-    constructor(capacity = 260) {
-        this.pool = Array.from({ length: capacity }, () => new Particle());
-        this.activeCount = 0;
-    }
+    constructor(capacity = 260) { this.pool = Array.from({ length: capacity }, () => new Particle()); }
     spawn(x, y, color, count) {
         let spawned = 0;
         for (let i = 0; i < this.pool.length && spawned < count; i++) {
-            const p = this.pool[i];
-            if (p.life <= 0) {
-                p.reset(x, y, color);
-                spawned++;
-            }
+            if (this.pool[i].life <= 0) { this.pool[i].reset(x, y, color); spawned++; }
         }
     }
-    update(dt) {
-        for (let i = 0; i < this.pool.length; i++) {
-            if (this.pool[i].life > 0) this.pool[i].update(dt);
-        }
-    }
-    draw(cx) {
-        for (let i = 0; i < this.pool.length; i++) {
-            if (this.pool[i].life > 0) this.pool[i].draw(cx);
-        }
-    }
+    update(dt) { for (let i = 0; i < this.pool.length; i++) if (this.pool[i].life > 0) this.pool[i].update(dt); }
+    draw(cx) { for (let i = 0; i < this.pool.length; i++) if (this.pool[i].life > 0) this.pool[i].draw(cx); }
 }
 
 
 class EntityFactory {
-    static createTree(x, y, biomeId) { return new Tree(x, y, biomeId); }
-    static createRock(x, y, biomeId) { return new Rock(x, y, biomeId); }
-    static createHouse(x, y, w, h, matType) { return new House(x, y, w, h, matType); }
-    static createChest(x, y) { return new Chest(x, y); }
-    static createAmmoBox(x, y) { return new AmmoBox(x, y); }
-    static createLoot(x, y, item, w = 0, s = 0, m = 0) { return new Loot(x, y, item, w, s, m); }
-    static createVehicle(x, y, angle, variant) { return new Vehicle(x, y, angle, variant); }
-
+    static createTree(x, y, biomeId) {
+        const t = new Tree(x, y, biomeId);
+        assertImplements(t, IRenderable); assertImplements(t, IDamageable);
+        return t;
+    }
+    static createRock(x, y, biomeId) {
+        const r = new Rock(x, y, biomeId);
+        assertImplements(r, IRenderable); assertImplements(r, IDamageable);
+        return r;
+    }
+    static createHouse(x, y, w, h, matType) {
+        const hObj = new House(x, y, w, h, matType);
+        assertImplements(hObj, IRenderable);
+        return hObj;
+    }
+    static createChest(x, y) {
+        const c = new Chest(x, y);
+        assertImplements(c, IInteractable); assertImplements(c, IRenderable);
+        return c;
+    }
+    static createAmmoBox(x, y) {
+        const a = new AmmoBox(x, y);
+        assertImplements(a, IInteractable);
+        return a;
+    }
+    static createLoot(x, y, item, w = 0, s = 0, m = 0) {
+        const l = new Loot(x, y, item, w, s, m);
+        assertImplements(l, IInteractable); assertImplements(l, IRenderable);
+        return l;
+    }
+    static createVehicle(x, y, angle, variant) {
+        const v = new Vehicle(x, y, angle, variant);
+        assertImplements(v, IUpdatable); assertImplements(v, IInteractable);
+        return v;
+    }
     static createStructure(x, y, angle, buildType) {
         const color = buildType === 'WALL' ? '#b45309' : (buildType === 'STAIR' ? '#94a3b8' : '#0284c7');
         const hp = buildType === 'WALL' ? 160 : (buildType === 'STAIR' ? 260 : 420);
-        return new Structure(x, y, angle, buildType, hp, color);
+        const s = new Structure(x, y, angle, buildType, hp, color);
+        assertImplements(s, IDamageable);
+        return s;
     }
-
     static createPlayer(x, y, name, skinObj, pickaxeStyle, startWeaponKey) {
         const player = new Character(x, y, false, name, skinObj, pickaxeStyle, null);
+        assertImplements(player, IUpdatable); assertImplements(player, IDamageable);
         if (startWeaponKey !== 'NONE' && ITEMS[startWeaponKey]) {
             const w = ITEMS[startWeaponKey];
             player.inventory[1] = { item: w, ammo: w.mag };
@@ -3234,16 +2320,12 @@ class EntityFactory {
         }
         return player;
     }
-
     static createBot(x, y, index, difficulty) {
-        const strategy = difficulty === 'HARD'
-            ? new HardAIStrategy()
-            : (difficulty === 'EASY' ? new EasyAIStrategy() : new NormalAIStrategy());
+        const strategy = difficulty === 'HARD' ? new HardAIStrategy() : (difficulty === 'EASY' ? new EasyAIStrategy() : new NormalAIStrategy());
         const bName = `${BOT_NAMES[index % BOT_NAMES.length]}_${index}`;
         const botSkin = SKIN_COLORS[MathU.randInt(0, SKIN_COLORS.length - 1)];
         const bot = new Character(x, y, true, bName, botSkin, 'CLASSIC', strategy);
         bot.botIndex = index;
-
         const botArsenal = [ITEMS.PISTOL, ITEMS.SHOTGUN, ITEMS.SMG, ITEMS.AR];
         const w = botArsenal[MathU.randInt(0, botArsenal.length - 1)];
         bot.inventory[1] = { item: w, ammo: w.mag };
@@ -3257,9 +2339,10 @@ class EntityFactory {
 
 class GameModel {
     constructor() {
-        this.state = 'MENU'; // MENU, PLAYING, END
+        this.state = 'MENU';
         this.frameIndex = 0;
         this.oceanPhase = 0;
+        this.damageFlash = 0;
         this.camera = { x: CENTER, y: CENTER };
         this.spatialHash = new SpatialHashGrid(WORLD_SIZE, 250);
 
@@ -3281,28 +2364,14 @@ class GameModel {
         this.myPlayer = null;
         this.buildMode = null;
 
-        
-        Bus.on('SPAWN_PARTICLES', ({ x, y, color, count }) => {
-            this.particlePool.spawn(x, y, color, count);
-        });
+        Bus.on('SPAWN_PARTICLES', ({ x, y, color, count }) => this.particlePool.spawn(x, y, color, count));
         Bus.on('DAMAGE_POPUP', ({ x, y, val, color }) => {
-            this.texts.push({
-                x: x + MathU.rand(-18, 18),
-                y: y - 22,
-                val: Math.round(val),
-                color,
-                life: 0.95
-            });
+            this.texts.push({ x: x + MathU.rand(-18, 18), y: y - 22, val: Math.round(val), color, life: 0.95 });
         });
     }
 
     createDefaultStorm() {
-        return {
-            x: CENTER, y: CENTER,
-            radius: 4700, targetRadius: 4700,
-            nextX: CENTER, nextY: CENTER,
-            phase: 1, damage: 1, timer: 45, closing: false
-        };
+        return { x: CENTER, y: CENTER, radius: 4700, targetRadius: 4700, nextX: CENTER, nextY: CENTER, phase: 1, damage: 1, timer: 45, closing: false };
     }
 
     addEntity(ent) {
@@ -3313,21 +2382,13 @@ class GameModel {
     isInsideHouse(x, y, margin = 20) {
         for (let i = 0; i < this.entities.length; i++) {
             const e = this.entities[i];
-            if (e.type === 'HOUSE') {
-                if (Math.abs(x - e.x) < e.w / 2 + margin && Math.abs(y - e.y) < e.h / 2 + margin) {
-                    return true;
-                }
-            }
+            if (e.type === 'HOUSE' && Math.abs(x - e.x) < e.w / 2 + margin && Math.abs(y - e.y) < e.h / 2 + margin) return true;
         }
         return false;
     }
 
     getRandomLootItem() {
-        const pool = [
-            ITEMS.AR, ITEMS.SHOTGUN, ITEMS.SMG, ITEMS.PISTOL, ITEMS.SNIPER,
-            ITEMS.MEDKIT, ITEMS.MINI, ITEMS.MINI, ITEMS.CHUG,
-            ITEMS.AMMO, ITEMS.AMMO, ITEMS.MATS_WOOD, ITEMS.MATS_STONE, ITEMS.MATS_METAL
-        ];
+        const pool = [ITEMS.AR, ITEMS.SHOTGUN, ITEMS.SMG, ITEMS.PISTOL, ITEMS.SNIPER, ITEMS.MEDKIT, ITEMS.MINI, ITEMS.MINI, ITEMS.CHUG, ITEMS.AMMO, ITEMS.AMMO, ITEMS.MATS_WOOD, ITEMS.MATS_STONE, ITEMS.MATS_METAL];
         return pool[MathU.randInt(0, pool.length - 1)];
     }
 
@@ -3335,38 +2396,27 @@ class GameModel {
         this.spatialHash.clear();
         IslandGeography.generateCoast();
         IslandGeography.buildRoadNetwork();
-        WorldRenderer.renderOffscreenTerrain();
+        WebGLWorldRenderer.renderOffscreenTerrain();
 
         const placedHouses = [];
         for (let attempt = 0; attempt < 950 && placedHouses.length < 95; attempt++) {
             const x = MathU.rand(900, WORLD_SIZE - 900);
             const y = MathU.rand(900, WORLD_SIZE - 900);
             if (IslandGeography.isWater(x, y, 220)) continue;
-
             const roadInfo = IslandGeography.getNearestRoadInfo(x, y);
             if (roadInfo.dist < 158 || roadInfo.dist > 285) continue;
 
             const biome = IslandGeography.getBiomeAt(x, y);
-            let mat = 'WOOD';
-            let w = MathU.randInt(155, 210);
-            let h = MathU.randInt(145, 195);
-
+            let mat = 'WOOD', w = MathU.randInt(155, 210), h = MathU.randInt(145, 195);
             if (biome.id === 'NEON' || MathU.dist(x, y, CENTER, CENTER) < 1200) {
-                mat = 'METAL';
-                w = MathU.randInt(200, 280);
-                h = MathU.randInt(180, 250);
+                mat = 'METAL'; w = MathU.randInt(200, 280); h = MathU.randInt(180, 250);
             } else if (biome.id === 'DESERT' || biome.id === 'SNOW' || Math.random() > 0.55) {
-                mat = 'STONE';
-                w = MathU.randInt(170, 230);
-                h = MathU.randInt(160, 210);
+                mat = 'STONE'; w = MathU.randInt(170, 230); h = MathU.randInt(160, 210);
             }
 
             let overlaps = false;
             for (const hObj of placedHouses) {
-                if (MathU.dist(x, y, hObj.x, hObj.y) < (Math.max(w, h) + Math.max(hObj.w, hObj.h)) * 0.68) {
-                    overlaps = true;
-                    break;
-                }
+                if (MathU.dist(x, y, hObj.x, hObj.y) < (Math.max(w, h) + Math.max(hObj.w, hObj.h)) * 0.68) { overlaps = true; break; }
             }
             if (overlaps) continue;
 
@@ -3378,11 +2428,7 @@ class GameModel {
             if (Math.random() < 0.56) this.addEntity(EntityFactory.createAmmoBox(x - w * 0.22, y + h * 0.25));
             const floorDrops = MathU.randInt(1, 2);
             for (let k = 0; k < floorDrops; k++) {
-                this.addEntity(EntityFactory.createLoot(
-                    x + MathU.rand(-w * 0.25, w * 0.25),
-                    y + MathU.rand(-h * 0.25, h * 0.25),
-                    this.getRandomLootItem()
-                ));
+                this.addEntity(EntityFactory.createLoot(x + MathU.rand(-w * 0.25, w * 0.25), y + MathU.rand(-h * 0.25, h * 0.25), this.getRandomLootItem()));
             }
         }
 
@@ -3392,23 +2438,16 @@ class GameModel {
         for (let attempt = 0; attempt < 5800 && placedNature.length < 1380; attempt++) {
             const x = MathU.rand(350, WORLD_SIZE - 350);
             const y = MathU.rand(350, WORLD_SIZE - 350);
-            if (IslandGeography.isWater(x, y, 65)) continue;
-            if (IslandGeography.isNearRoad(x, y, 110)) continue;
-            if (this.isInsideHouse(x, y, 44)) continue;
+            if (IslandGeography.isWater(x, y, 65) || IslandGeography.isNearRoad(x, y, 110) || this.isInsideHouse(x, y, 44)) continue;
 
             let tooClose = false;
             for (let i = placedNature.length - 1; i >= Math.max(0, placedNature.length - 85); i--) {
-                if (MathU.distSq(x, y, placedNature[i].x, placedNature[i].y) < 76 * 76) {
-                    tooClose = true;
-                    break;
-                }
+                if (MathU.distSq(x, y, placedNature[i].x, placedNature[i].y) < 76 * 76) { tooClose = true; break; }
             }
             if (tooClose) continue;
 
             const biome = IslandGeography.getBiomeAt(x, y);
-            const obj = Math.random() > 0.24
-                ? EntityFactory.createTree(x, y, biome.id)
-                : EntityFactory.createRock(x, y, biome.id);
+            const obj = Math.random() > 0.24 ? EntityFactory.createTree(x, y, biome.id) : EntityFactory.createRock(x, y, biome.id);
             placedNature.push(obj);
             this.addEntity(obj);
         }
@@ -3426,16 +2465,11 @@ class GameModel {
         for (let attempt = 0; attempt < 450; attempt++) {
             const x = MathU.rand(1100, WORLD_SIZE - 1100);
             const y = MathU.rand(1100, WORLD_SIZE - 1100);
-            if (IslandGeography.isWater(x, y, 140)) continue;
-            if (this.isInsideHouse(x, y, 32)) continue;
+            if (IslandGeography.isWater(x, y, 140) || this.isInsideHouse(x, y, 32)) continue;
             if (minDistFrom && MathU.dist(x, y, minDistFrom.x, minDistFrom.y) < minDist) continue;
-
             let blocked = false;
             for (const e of this.entities) {
-                if (e.solid && MathU.dist(x, y, e.x, e.y) < e.radius + 28) {
-                    blocked = true;
-                    break;
-                }
+                if (e.solid && MathU.dist(x, y, e.x, e.y) < e.radius + 28) { blocked = true; break; }
             }
             if (!blocked) return { x, y };
         }
@@ -3453,21 +2487,12 @@ class GameModel {
             const x = MathU.lerp(r.x1, r.x2, t) + Math.cos(roadAng + Math.PI / 2) * (54 * side);
             const y = MathU.lerp(r.y1, r.y2, t) + Math.sin(roadAng + Math.PI / 2) * (54 * side);
 
-            if (IslandGeography.isWater(x, y, 90)) continue;
-            if (this.isInsideHouse(x, y, 36)) continue;
-            if (MathU.dist(x, y, playerPos.x, playerPos.y) < 620) continue;
-
+            if (IslandGeography.isWater(x, y, 90) || this.isInsideHouse(x, y, 36) || MathU.dist(x, y, playerPos.x, playerPos.y) < 620) continue;
             let overlapVeh = false;
-            for (const v of this.vehicles) {
-                if (MathU.dist(x, y, v.x, v.y) < 140) {
-                    overlapVeh = true;
-                    break;
-                }
-            }
+            for (const v of this.vehicles) if (MathU.dist(x, y, v.x, v.y) < 140) { overlapVeh = true; break; }
             if (overlapVeh) continue;
 
-            const variant = Math.random() < 0.35 ? 'MOTO' : 'CAR';
-            this.vehicles.push(EntityFactory.createVehicle(x, y, roadAng, variant));
+            this.vehicles.push(EntityFactory.createVehicle(x, y, roadAng, Math.random() < 0.35 ? 'MOTO' : 'CAR'));
         }
     }
 
@@ -3487,16 +2512,12 @@ class GameModel {
         this.generateWorld();
 
         const spawnPos = this.findValidSpawnPosition();
-        this.myPlayer = EntityFactory.createPlayer(
-            spawnPos.x, spawnPos.y, playerName,
-            this.playerSkin, this.pickaxeStyle, startWeaponKey
-        );
+        this.myPlayer = EntityFactory.createPlayer(spawnPos.x, spawnPos.y, playerName, this.playerSkin, this.pickaxeStyle, startWeaponKey);
         this.players.push(this.myPlayer);
         this.camera.x = this.myPlayer.x;
         this.camera.y = this.myPlayer.y;
 
         this.spawnVehiclesAwayFromPlayer(spawnPos);
-
         for (let i = 1; i < MAX_PLAYERS; i++) {
             const bPos = this.findValidSpawnPosition(spawnPos, 280);
             this.players.push(EntityFactory.createBot(bPos.x, bPos.y, i, this.difficulty));
@@ -3510,43 +2531,15 @@ class GameModel {
     update(dt, camSmooth) {
         this.frameIndex++;
         this.oceanPhase += dt * 1.6;
+        if (this.damageFlash > 0) this.damageFlash = Math.max(0, this.damageFlash - dt * 2.5);
 
-       
-        if (this.storm.closing) {
-            this.storm.radius = MathU.lerp(this.storm.radius, this.storm.targetRadius, dt * 0.14);
-            this.storm.x = MathU.lerp(this.storm.x, this.storm.nextX, dt * 0.14);
-            this.storm.y = MathU.lerp(this.storm.y, this.storm.nextY, dt * 0.14);
-
-            if (Math.abs(this.storm.radius - this.storm.targetRadius) < 12) {
-                this.storm.closing = false;
-                this.storm.phase++;
-                this.storm.timer = Math.max(20, 45 - this.storm.phase * 4);
-                this.storm.damage = Math.min(10, this.storm.phase * 2 - 1);
-            }
-        } else {
-            this.storm.timer -= dt;
-            if (this.storm.timer <= 0 && this.storm.radius > 280) {
-                this.storm.closing = true;
-                this.storm.targetRadius = Math.max(250, this.storm.radius * 0.58);
-                const shiftAng = Math.random() * Math.PI * 2;
-                const maxShift = (this.storm.radius - this.storm.targetRadius) * 0.55;
-                this.storm.nextX = MathU.clamp(this.storm.x + Math.cos(shiftAng) * maxShift, 2200, WORLD_SIZE - 2200);
-                this.storm.nextY = MathU.clamp(this.storm.y + Math.sin(shiftAng) * maxShift, 2200, WORLD_SIZE - 2200);
-            }
-        }
+        MatchController.updateStorm(this, dt);
 
         for (let i = 0; i < this.vehicles.length; i++) this.vehicles[i].update(dt, this);
-        compactArrayInPlace(this.vehicles, v => {
-            if (v.hp <= 0) { v.onDestroy(this); return false; }
-            return true;
-        });
+        compactArrayInPlace(this.vehicles, v => { if (v.hp <= 0) { v.onDestroy(this); return false; } return true; });
 
         compactArrayInPlace(this.entities, e => {
-            if (e.hp <= 0) {
-                this.spatialHash.remove(e);
-                if (e.onDestroy) e.onDestroy(this);
-                return false;
-            }
+            if (e.hp <= 0) { this.spatialHash.remove(e); if (e.onDestroy) e.onDestroy(this); return false; }
             return true;
         });
 
@@ -3557,18 +2550,13 @@ class GameModel {
         compactArrayInPlace(this.projectiles, proj => proj.active);
 
         this.particlePool.update(dt);
-
         for (let i = 0; i < this.casings.length; i++) this.casings[i].update(dt);
         compactArrayInPlace(this.casings, c => c.life > 0);
 
         for (let i = 0; i < this.skidMarks.length; i++) this.skidMarks[i].life -= dt * 0.25;
         compactArrayInPlace(this.skidMarks, sk => sk.life > 0);
 
-        for (let i = 0; i < this.texts.length; i++) {
-            const txt = this.texts[i];
-            txt.y -= 44 * dt;
-            txt.life -= dt * 1.15;
-        }
+        for (let i = 0; i < this.texts.length; i++) { this.texts[i].y -= 44 * dt; this.texts[i].life -= dt * 1.15; }
         compactArrayInPlace(this.texts, txt => txt.life > 0);
 
         if (this.myPlayer) {
@@ -3608,36 +2596,25 @@ class SpriteCache {
         if (this.glows[key]) return this.glows[key];
         const size = radius * 2;
         const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         const gCtx = c.getContext('2d');
         const grad = gCtx.createRadialGradient(radius, radius, radius * 0.15, radius, radius, radius);
         grad.addColorStop(0, color);
         grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        gCtx.globalAlpha = 0.55;
-        gCtx.fillStyle = grad;
-        gCtx.beginPath();
-        gCtx.arc(radius, radius, radius, 0, Math.PI * 2);
-        gCtx.fill();
+        gCtx.globalAlpha = 0.55; gCtx.fillStyle = grad;
+        gCtx.beginPath(); gCtx.arc(radius, radius, radius, 0, Math.PI * 2); gCtx.fill();
         this.glows[key] = c;
         return c;
     }
     _bakeHeadlightCone() {
         const c = document.createElement('canvas');
-        c.width = 220;
-        c.height = 130;
+        c.width = 220; c.height = 130;
         const hCtx = c.getContext('2d');
         const beamGrad = hCtx.createLinearGradient(0, 65, 210, 65);
         beamGrad.addColorStop(0, 'rgba(254, 249, 195, 0.34)');
         beamGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
         hCtx.fillStyle = beamGrad;
-        hCtx.beginPath();
-        hCtx.moveTo(0, 51);
-        hCtx.lineTo(210, 7);
-        hCtx.lineTo(210, 123);
-        hCtx.lineTo(0, 79);
-        hCtx.closePath();
-        hCtx.fill();
+        hCtx.beginPath(); hCtx.moveTo(0, 51); hCtx.lineTo(210, 7); hCtx.lineTo(210, 123); hCtx.lineTo(0, 79); hCtx.closePath(); hCtx.fill();
         return c;
     }
     _bakeTreeCanopy(biomeId) {
@@ -3645,7 +2622,6 @@ class SpriteCache {
         const c = document.createElement('canvas');
         c.width = size; c.height = size;
         const cx = c.getContext('2d');
-
         if (biomeId === 'NEON') {
             cx.fillStyle = '#9d174d'; cx.beginPath(); cx.arc(half + 4, half + 4, r, 0, Math.PI * 2); cx.fill();
             cx.fillStyle = '#db2777'; cx.beginPath(); cx.arc(half, half, r * 0.92, 0, Math.PI * 2); cx.fill();
@@ -3655,11 +2631,7 @@ class SpriteCache {
             cx.fillStyle = '#0f766e'; cx.beginPath(); cx.arc(half, half, r * 0.84, 0, Math.PI * 2); cx.fill();
             cx.fillStyle = '#f8fafc'; cx.beginPath(); cx.arc(half - 9, half - 10, r * 0.62, 0, Math.PI * 2); cx.fill();
         } else if (biomeId === 'DESERT') {
-            cx.fillStyle = '#14532d'; cx.beginPath();
-            cx.arc(half + 2, half + 2, 19, 0, Math.PI * 2);
-            cx.arc(half - 18, half - 5, 11, 0, Math.PI * 2);
-            cx.arc(half + 18, half + 6, 11, 0, Math.PI * 2);
-            cx.fill();
+            cx.fillStyle = '#14532d'; cx.beginPath(); cx.arc(half + 2, half + 2, 19, 0, Math.PI * 2); cx.arc(half - 18, half - 5, 11, 0, Math.PI * 2); cx.arc(half + 18, half + 6, 11, 0, Math.PI * 2); cx.fill();
             cx.fillStyle = '#22c55e'; cx.beginPath(); cx.arc(half - 3, half - 3, 12, 0, Math.PI * 2); cx.fill();
             cx.fillStyle = '#f43f5e'; cx.beginPath(); cx.arc(half - 5, half - 8, 4.5, 0, Math.PI * 2); cx.fill();
         } else if (biomeId === 'AUTUMN') {
@@ -3681,22 +2653,17 @@ class SpriteCache {
         const c = document.createElement('canvas');
         c.width = size; c.height = size;
         const cx = c.getContext('2d');
-
         const baseC = biomeId === 'VOLCANO' ? '#1c1917' : (biomeId === 'DESERT' ? '#92400e' : '#475569');
         const midC = biomeId === 'VOLCANO' ? '#292524' : (biomeId === 'DESERT' ? '#d97706' : '#64748b');
         const hiC = biomeId === 'VOLCANO' ? '#ef4444' : (biomeId === 'DESERT' ? '#fbbf24' : '#cbd5e1');
-
-        cx.fillStyle = baseC;
-        cx.beginPath();
+        cx.fillStyle = baseC; cx.beginPath();
         for (let i = 0; i < 7; i++) {
             const a = (i / 7) * Math.PI * 2;
             const r = rad * (i % 2 === 0 ? 1.02 : 0.88);
             if (i === 0) cx.moveTo(half + Math.cos(a) * r, half + Math.sin(a) * r);
             else cx.lineTo(half + Math.cos(a) * r, half + Math.sin(a) * r);
         }
-        cx.closePath();
-        cx.fill();
-
+        cx.closePath(); cx.fill();
         cx.fillStyle = midC; cx.beginPath(); cx.arc(half - 2, half - 2, rad * 0.72, 0, Math.PI * 2); cx.fill();
         cx.fillStyle = hiC; cx.beginPath(); cx.arc(half - 7, half - 7, rad * 0.36, 0, Math.PI * 2); cx.fill();
         return c;
@@ -3704,12 +2671,131 @@ class SpriteCache {
 }
 
 
-const WorldRenderer = {
+const WebGLWorldRenderer = {
     canvas: document.getElementById('gameCanvas'),
-    ctx: document.getElementById('gameCanvas').getContext('2d', { alpha: false }),
+    gl: null,
+    program: null,
+    texture: null,
+    uniforms: {},
+    useWebGL: false,
+    sceneCanvas: document.createElement('canvas'),
+    sceneCtx: null,
     CHUNK_COLS: 4,
     CHUNK_SIZE: WORLD_SIZE / 4,
     chunks: [],
+
+    init() {
+        this.sceneCtx = this.sceneCanvas.getContext('2d', { alpha: false });
+        const gl = this.canvas.getContext('webgl2', { alpha: false, antialias: false }) ||
+                   this.canvas.getContext('webgl', { alpha: false, antialias: false });
+
+        if (!gl) {
+            this.useWebGL = false;
+            return;
+        }
+        this.gl = gl;
+        this.useWebGL = true;
+
+        const vsSource = `
+            attribute vec2 a_position;
+            attribute vec2 a_texCoord;
+            varying vec2 v_texCoord;
+            void main() {
+                gl_Position = vec4(a_position, 0.0, 1.0);
+                v_texCoord = a_texCoord;
+            }
+        `;
+
+        const fsSource = `
+            precision mediump float;
+            uniform sampler2D u_sceneTex;
+            uniform float u_time;
+            uniform float u_stormFactor;
+            varying vec2 v_texCoord;
+            void main() {
+                vec4 texColor = texture2D(u_sceneTex, v_texCoord);
+                vec2 center = v_texCoord - vec2(0.5, 0.5);
+                float dist = length(center);
+
+                // Viñeta atmosférica sutil en bordes
+                float vignette = smoothstep(0.85, 0.32, dist);
+                vec3 color = texColor.rgb * mix(0.88, 1.02, vignette);
+
+                // Efecto GLSL de pulso púrpura cuando el jugador está cerca/dentro de la tormenta
+                if (u_stormFactor > 0.01) {
+                    float pulse = 0.5 + 0.5 * sin(u_time * 5.0);
+                    float edgeMask = smoothstep(0.25, 0.72, dist);
+                    vec3 stormPurple = vec3(0.58, 0.16, 0.85);
+                    color = mix(color, stormPurple, edgeMask * u_stormFactor * (0.45 + 0.2 * pulse));
+                }
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        const vs = this._compileShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = this._compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        this.program = prog;
+
+        // Quad de pantalla completa (2 triángulos)
+        const verts = new Float32Array([
+            -1, -1,  0, 1,
+             1, -1,  1, 1,
+            -1,  1,  0, 0,
+            -1,  1,  0, 0,
+             1, -1,  1, 1,
+             1,  1,  1, 0
+        ]);
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(prog, 'a_position');
+        const uvLoc = gl.getAttribLocation(prog, 'a_texCoord');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 16, 0);
+        gl.enableVertexAttribArray(uvLoc);
+        gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 16, 8);
+
+        this.texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, this.texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        this.uniforms = {
+            sceneTex: gl.getUniformLocation(prog, 'u_sceneTex'),
+            time: gl.getUniformLocation(prog, 'u_time'),
+            stormFactor: gl.getUniformLocation(prog, 'u_stormFactor')
+        };
+    },
+
+    _compileShader(gl, type, src) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        return shader;
+    },
+
+    resize(screenW, screenH, resScale) {
+        const w = Math.max(320, Math.floor(screenW * resScale));
+        const h = Math.max(240, Math.floor(screenH * resScale));
+        this.canvas.width = w;
+        this.canvas.height = h;
+        this.canvas.style.width = screenW + 'px';
+        this.canvas.style.height = screenH + 'px';
+
+        this.sceneCanvas.width = w;
+        this.sceneCanvas.height = h;
+        if (this.sceneCtx) this.sceneCtx.setTransform(resScale, 0, 0, resScale, 0, 0);
+        if (this.useWebGL && this.gl) this.gl.viewport(0, 0, w, h);
+    },
 
     initChunks() {
         if (this.chunks.length > 0) return;
@@ -3740,18 +2826,12 @@ const WorldRenderer = {
             tCtx.strokeStyle = isLight ? lightRgba : darkRgba;
             if (style === 'GRASS') {
                 tCtx.lineWidth = 1.2;
-                tCtx.beginPath();
-                tCtx.moveTo(x, y);
-                tCtx.lineTo(x + (Math.random() - 0.5) * 3, y - 4);
-                tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(x, y); tCtx.lineTo(x + (Math.random() - 0.5) * 3, y - 4); tCtx.stroke();
             } else if (style === 'SAND') {
                 tCtx.fillRect(x, y, 6, 1.5);
             } else if (style === 'CRACK') {
                 tCtx.lineWidth = 1;
-                tCtx.beginPath();
-                tCtx.moveTo(x, y);
-                tCtx.lineTo(x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 14);
-                tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(x, y); tCtx.lineTo(x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 14); tCtx.stroke();
             } else {
                 tCtx.fillRect(x, y, 2, 2);
             }
@@ -3767,17 +2847,9 @@ const WorldRenderer = {
         bCtx.fillStyle = '#061a33';
         bCtx.fillRect(offsetX, offsetY, WORLD_SIZE / scaleFactor, WORLD_SIZE / scaleFactor);
 
-        IslandGeography.traceCoastPath(bCtx, 200);
-        bCtx.fillStyle = '#0e7490';
-        bCtx.fill();
-
-        IslandGeography.traceCoastPath(bCtx, 72);
-        bCtx.fillStyle = '#eab308';
-        bCtx.fill();
-
-        IslandGeography.traceCoastPath(bCtx, 22);
-        bCtx.fillStyle = '#ca8a04';
-        bCtx.fill();
+        IslandGeography.traceCoastPath(bCtx, 200); bCtx.fillStyle = '#0e7490'; bCtx.fill();
+        IslandGeography.traceCoastPath(bCtx, 72);  bCtx.fillStyle = '#eab308'; bCtx.fill();
+        IslandGeography.traceCoastPath(bCtx, 22);  bCtx.fillStyle = '#ca8a04'; bCtx.fill();
 
         IslandGeography.traceCoastPath(bCtx, 0);
         bCtx.save();
@@ -3793,105 +2865,28 @@ const WorldRenderer = {
             grad.addColorStop(0.65, b.color);
             grad.addColorStop(1, 'rgba(0,0,0,0)');
             bCtx.fillStyle = grad;
-            bCtx.beginPath();
-            bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-            bCtx.fill();
+            bCtx.beginPath(); bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); bCtx.fill();
         }
 
         bCtx.fillStyle = this.createGrainPattern(bCtx, 'rgba(6, 40, 20, 0.22)', 'rgba(134, 239, 172, 0.18)', 90, 'GRASS');
         bCtx.fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
 
-        bCtx.fillStyle = this.createGrainPattern(bCtx, 'rgba(100, 116, 139, 0.16)', 'rgba(255, 255, 255, 0.45)', 80, 'SPECK');
-        bCtx.beginPath();
-        bCtx.arc(BIOMES[0].x, BIOMES[0].y, BIOMES[0].r * 0.85, 0, Math.PI * 2);
-        bCtx.fill();
-
-        bCtx.fillStyle = this.createGrainPattern(bCtx, 'rgba(146, 64, 14, 0.22)', 'rgba(254, 240, 138, 0.25)', 70, 'SAND');
-        bCtx.beginPath();
-        bCtx.arc(BIOMES[1].x, BIOMES[1].y, BIOMES[1].r * 0.85, 0, Math.PI * 2);
-        bCtx.fill();
-
-        bCtx.fillStyle = this.createGrainPattern(bCtx, 'rgba(0, 0, 0, 0.35)', 'rgba(239, 68, 68, 0.22)', 55, 'CRACK');
-        bCtx.beginPath();
-        bCtx.arc(BIOMES[3].x, BIOMES[3].y, BIOMES[3].r * 0.85, 0, Math.PI * 2);
-        bCtx.fill();
-
-        const neon = BIOMES[2];
-        bCtx.strokeStyle = 'rgba(34, 211, 238, 0.2)';
-        bCtx.lineWidth = 7;
-        for (let gx = neon.x - 1400; gx <= neon.x + 1400; gx += 220) {
-            bCtx.beginPath(); bCtx.moveTo(gx, neon.y - 1400); bCtx.lineTo(gx, neon.y + 1400); bCtx.stroke();
-        }
-        for (let gy = neon.y - 1400; gy <= neon.y + 1400; gy += 220) {
-            bCtx.beginPath(); bCtx.moveTo(neon.x - 1400, gy); bCtx.lineTo(neon.x + 1400, gy); bCtx.stroke();
-        }
-
-      
         bCtx.lineCap = 'round';
         bCtx.lineJoin = 'round';
+        bCtx.strokeStyle = '#94a3b8'; bCtx.lineWidth = 148;
+        for (const r of IslandGeography.roads) { bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke(); }
+        for (const rb of IslandGeography.roundabouts) { bCtx.fillStyle = '#94a3b8'; bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r + 12, 0, Math.PI * 2); bCtx.fill(); }
 
-        bCtx.strokeStyle = '#94a3b8';
-        bCtx.lineWidth = 148;
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
-        for (const rb of IslandGeography.roundabouts) {
-            bCtx.fillStyle = '#94a3b8'; bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r + 12, 0, Math.PI * 2); bCtx.fill();
-        }
+        bCtx.strokeStyle = '#22242a'; bCtx.lineWidth = 130;
+        for (const r of IslandGeography.roads) { bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke(); }
+        for (const rb of IslandGeography.roundabouts) { bCtx.fillStyle = '#22242a'; bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r, 0, Math.PI * 2); bCtx.fill(); }
 
-        const asphaltPat = this.createGrainPattern(bCtx, 'rgba(0, 0, 0, 0.35)', 'rgba(148, 163, 184, 0.14)', 110, 'SPECK');
-        bCtx.strokeStyle = '#22242a';
-        bCtx.lineWidth = 130;
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
-        bCtx.strokeStyle = asphaltPat;
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
-        for (const rb of IslandGeography.roundabouts) {
-            bCtx.fillStyle = '#22242a'; bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r, 0, Math.PI * 2); bCtx.fill();
-        }
-
-        bCtx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
-        bCtx.lineWidth = 122;
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
-        bCtx.strokeStyle = '#22242a';
-        bCtx.lineWidth = 114;
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
-        bCtx.strokeStyle = 'rgba(248, 250, 252, 0.82)';
-        bCtx.lineWidth = 42;
-        bCtx.setLineDash([10, 10]);
-        for (const r of IslandGeography.roads) {
-            const ang = MathU.angle(r.x1, r.y1, r.x2, r.y2);
-            const len = MathU.dist(r.x1, r.y1, r.x2, r.y2);
-            if (len > 420) {
-                const cx1 = r.x1 + Math.cos(ang) * 165;
-                const cy1 = r.y1 + Math.sin(ang) * 165;
-                const perp = ang + Math.PI / 2;
-                bCtx.beginPath();
-                bCtx.moveTo(cx1 - Math.cos(perp) * 45, cy1 - Math.sin(perp) * 45);
-                bCtx.lineTo(cx1 + Math.cos(perp) * 45, cy1 + Math.sin(perp) * 45);
-                bCtx.stroke();
-            }
-        }
-        bCtx.setLineDash([]);
-
-        bCtx.strokeStyle = '#facc15';
-        bCtx.lineWidth = 6;
-        bCtx.setLineDash([34, 28]);
-        for (const r of IslandGeography.roads) {
-            bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke();
-        }
+        bCtx.strokeStyle = '#facc15'; bCtx.lineWidth = 6; bCtx.setLineDash([34, 28]);
+        for (const r of IslandGeography.roads) { bCtx.beginPath(); bCtx.moveTo(r.x1, r.y1); bCtx.lineTo(r.x2, r.y2); bCtx.stroke(); }
         bCtx.setLineDash([]);
 
         for (const rb of IslandGeography.roundabouts) {
-            bCtx.fillStyle = '#15803d';
-            bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r * 0.42, 0, Math.PI * 2); bCtx.fill();
+            bCtx.fillStyle = '#15803d'; bCtx.beginPath(); bCtx.arc(rb.x, rb.y, rb.r * 0.42, 0, Math.PI * 2); bCtx.fill();
             bCtx.strokeStyle = '#facc15'; bCtx.lineWidth = 5; bCtx.stroke();
         }
 
@@ -3907,14 +2902,13 @@ const WorldRenderer = {
     },
 
     render(model, dt, screenW, screenH) {
-        const cx = this.ctx;
+        const cx = this.sceneCtx;
         cx.fillStyle = '#061a33';
         cx.fillRect(0, 0, screenW, screenH);
 
         cx.save();
         cx.translate(screenW / 2 - model.camera.x, screenH / 2 - model.camera.y);
 
-        
         const viewL = MathU.clamp(model.camera.x - screenW / 2 - 60, 0, WORLD_SIZE);
         const viewT = MathU.clamp(model.camera.y - screenH / 2 - 60, 0, WORLD_SIZE);
         const viewR = MathU.clamp(model.camera.x + screenW / 2 + 60, 0, WORLD_SIZE);
@@ -3934,41 +2928,24 @@ const WorldRenderer = {
                 const iy1 = Math.min(viewB, chunk.y + this.CHUNK_SIZE);
                 const iw = ix1 - ix0;
                 const ih = iy1 - iy0;
-                if (iw > 0 && ih > 0) {
-                    cx.drawImage(chunk.canvas, ix0 - chunk.x, iy0 - chunk.y, iw, ih, ix0, iy0, iw, ih);
-                }
+                if (iw > 0 && ih > 0) cx.drawImage(chunk.canvas, ix0 - chunk.x, iy0 - chunk.y, iw, ih, ix0, iy0, iw, ih);
             }
         }
 
-        
         cx.strokeStyle = `rgba(186, 230, 253, ${0.3 + Math.sin(model.oceanPhase) * 0.12})`;
         cx.lineWidth = 9 + Math.sin(model.oceanPhase) * 3.5;
         IslandGeography.traceCoastPath(cx, 26 + Math.sin(model.oceanPhase) * 8);
         cx.stroke();
 
-        cx.strokeStyle = `rgba(240, 249, 255, ${0.22 + Math.cos(model.oceanPhase) * 0.1})`;
-        cx.lineWidth = 5;
-        IslandGeography.traceCoastPath(cx, 8 + Math.cos(model.oceanPhase) * 5);
-        cx.stroke();
-
-        
         for (const sk of model.skidMarks) {
-            cx.save();
-            cx.globalAlpha = Math.max(0, sk.life * 0.55);
-            cx.translate(sk.x, sk.y);
-            cx.rotate(sk.angle);
-            cx.fillStyle = '#090d16';
-            cx.fillRect(-6, -2.5, 12, 5);
-            cx.restore();
+            cx.save(); cx.globalAlpha = Math.max(0, sk.life * 0.55); cx.translate(sk.x, sk.y); cx.rotate(sk.angle);
+            cx.fillStyle = '#090d16'; cx.fillRect(-6, -2.5, 12, 5); cx.restore();
         }
         for (const c of model.casings) c.draw(cx);
 
-      
         const pad = 230;
-        const cL = model.camera.x - screenW / 2 - pad;
-        const cR = model.camera.x + screenW / 2 + pad;
-        const cT = model.camera.y - screenH / 2 - pad;
-        const cB = model.camera.y + screenH / 2 + pad;
+        const cL = model.camera.x - screenW / 2 - pad, cR = model.camera.x + screenW / 2 + pad;
+        const cT = model.camera.y - screenH / 2 - pad, cB = model.camera.y + screenH / 2 + pad;
         const viewRad = Math.hypot(screenW / 2, screenH / 2) + pad;
 
         const visibleList = [];
@@ -3991,11 +2968,8 @@ const WorldRenderer = {
             return layerA - layerB;
         });
 
-        for (let i = 0; i < visibleList.length; i++) {
-            visibleList[i].draw(cx, model);
-        }
+        for (let i = 0; i < visibleList.length; i++) visibleList[i].draw(cx, model);
 
-        
         if (model.buildMode && model.myPlayer && !model.myPlayer.vehicle) {
             const snapAngle = Math.round(model.myPlayer.angle / (Math.PI / 4)) * (Math.PI / 4);
             const bx = model.myPlayer.x + Math.cos(snapAngle) * 64;
@@ -4003,108 +2977,57 @@ const WorldRenderer = {
             const matKey = model.buildMode === 'WALL' ? 'wood' : (model.buildMode === 'STAIR' ? 'stone' : 'metal');
             const hasMats = model.myPlayer.mats[matKey] >= 10;
 
-            cx.save();
-            cx.translate(bx, by);
-            cx.rotate(snapAngle + Math.PI / 2);
+            cx.save(); cx.translate(bx, by); cx.rotate(snapAngle + Math.PI / 2);
             cx.fillStyle = hasMats ? 'rgba(56, 189, 248, 0.35)' : 'rgba(239, 68, 68, 0.35)';
-            cx.strokeStyle = hasMats ? '#38bdf8' : '#ef4444';
-            cx.lineWidth = 2.5;
-            if (model.buildMode === 'WALL') {
-                cx.fillRect(-46, -9, 92, 18);
-                cx.strokeRect(-46, -9, 92, 18);
-            } else {
-                cx.fillRect(-42, -42, 84, 84);
-                cx.strokeRect(-42, -42, 84, 84);
-            }
+            cx.strokeStyle = hasMats ? '#38bdf8' : '#ef4444'; cx.lineWidth = 2.5;
+            if (model.buildMode === 'WALL') { cx.fillRect(-46, -9, 92, 18); cx.strokeRect(-46, -9, 92, 18); }
+            else { cx.fillRect(-42, -42, 84, 84); cx.strokeRect(-42, -42, 84, 84); }
             cx.restore();
         }
 
-        
         model.particlePool.draw(cx);
         for (const proj of model.projectiles) proj.draw(cx);
-        this.renderAmbientBiomeMotes(cx, model, dt, screenW, screenH);
 
         cx.font = '900 20px Inter, -apple-system, sans-serif';
         cx.textAlign = 'center';
         for (const txt of model.texts) {
             cx.globalAlpha = Math.max(0, txt.life);
-            cx.fillStyle = 'rgba(0, 0, 0, 0.88)';
-            cx.fillText(txt.val, txt.x + 1.5, txt.y + 1.5);
-            cx.fillStyle = txt.color;
-            cx.fillText(txt.val, txt.x, txt.y);
+            cx.fillStyle = 'rgba(0, 0, 0, 0.88)'; cx.fillText(txt.val, txt.x + 1.5, txt.y + 1.5);
+            cx.fillStyle = txt.color; cx.fillText(txt.val, txt.x, txt.y);
         }
         cx.globalAlpha = 1.0;
 
-        
         cx.fillStyle = 'rgba(107, 33, 168, 0.38)';
         cx.beginPath();
         cx.rect(model.camera.x - screenW, model.camera.y - screenH, screenW * 2, screenH * 2);
         cx.arc(model.storm.x, model.storm.y, model.storm.radius, 0, Math.PI * 2, true);
         cx.fill();
 
-        cx.strokeStyle = '#d8b4fe';
-        cx.lineWidth = 6;
-        cx.beginPath();
-        cx.arc(model.storm.x, model.storm.y, model.storm.radius, 0, Math.PI * 2);
-        cx.stroke();
-
+        cx.strokeStyle = '#d8b4fe'; cx.lineWidth = 6;
+        cx.beginPath(); cx.arc(model.storm.x, model.storm.y, model.storm.radius, 0, Math.PI * 2); cx.stroke();
         cx.restore();
-    },
 
-    renderAmbientBiomeMotes(cx, model, dt, screenW, screenH) {
-        if (!model.myPlayer) return;
-        const px = model.myPlayer.x;
-        const py = model.myPlayer.y;
-        const biome = IslandGeography.getBiomeAt(px, py);
+        // Renderizado final en GPU mediante WebGL + Shaders GLSL
+        if (this.useWebGL && this.gl) {
+            const gl = this.gl;
+            gl.bindTexture(gl.TEXTURE_2D, this.texture);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.sceneCanvas);
 
-        while (model.ambientMotes.length < 38) {
-            model.ambientMotes.push({
-                x: px + MathU.rand(-screenW * 0.65, screenW * 0.65),
-                y: py + MathU.rand(-screenH * 0.65, screenH * 0.65),
-                phase: Math.random() * Math.PI * 2,
-                size: MathU.rand(2.5, 5)
-            });
-        }
-
-        for (const m of model.ambientMotes) {
-            m.phase += dt * 2.2;
-            if (biome.id === 'SNOW') { m.x += Math.sin(m.phase) * 28 * dt; m.y += 55 * dt; }
-            else if (biome.id === 'NEON') { m.x += (35 + Math.cos(m.phase) * 25) * dt; m.y += 38 * dt; }
-            else if (biome.id === 'VOLCANO') { m.x += Math.sin(m.phase) * 24 * dt; m.y -= 52 * dt; }
-            else if (biome.id === 'DESERT') { m.x += 85 * dt; m.y += Math.sin(m.phase) * 18 * dt; }
-            else if (biome.id === 'AUTUMN') { m.x += Math.cos(m.phase) * 34 * dt; m.y += 42 * dt; }
-            else { m.x += Math.cos(m.phase) * 22 * dt; m.y += Math.sin(m.phase * 1.3) * 22 * dt; }
-
-            if (m.x < px - screenW * 0.7) m.x = px + screenW * 0.7;
-            if (m.x > px + screenW * 0.7) m.x = px - screenW * 0.7;
-            if (m.y < py - screenH * 0.7) m.y = py + screenH * 0.7;
-            if (m.y > py + screenH * 0.7) m.y = py - screenH * 0.7;
-
-            cx.save();
-            if (biome.id === 'SNOW') {
-                cx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-                cx.beginPath(); cx.arc(m.x, m.y, m.size * 0.75, 0, Math.PI * 2); cx.fill();
-            } else if (biome.id === 'NEON') {
-                cx.fillStyle = 'rgba(244, 114, 182, 0.82)';
-                cx.beginPath(); cx.ellipse(m.x, m.y, m.size, m.size * 0.55, m.phase, 0, Math.PI * 2); cx.fill();
-            } else if (biome.id === 'VOLCANO') {
-                cx.fillStyle = 'rgba(251, 146, 60, 0.88)';
-                cx.beginPath(); cx.arc(m.x, m.y, m.size * 0.7, 0, Math.PI * 2); cx.fill();
-            } else if (biome.id === 'DESERT') {
-                cx.fillStyle = 'rgba(253, 224, 71, 0.42)';
-                cx.fillRect(m.x, m.y, m.size * 1.6, 1.8);
-            } else if (biome.id === 'AUTUMN') {
-                cx.fillStyle = 'rgba(234, 88, 12, 0.8)';
-                cx.beginPath(); cx.ellipse(m.x, m.y, m.size, m.size * 0.55, m.phase, 0, Math.PI * 2); cx.fill();
-            } else {
-                cx.fillStyle = 'rgba(254, 240, 138, 0.65)';
-                cx.beginPath(); cx.arc(m.x, m.y, m.size * 0.6, 0, Math.PI * 2); cx.fill();
+            let stormFactor = 0.0;
+            if (model.myPlayer) {
+                const d = MathU.dist(model.myPlayer.x, model.myPlayer.y, model.storm.x, model.storm.y);
+                if (d > model.storm.radius - 300) {
+                    stormFactor = MathU.clamp((d - (model.storm.radius - 300)) / 350, 0.0, 1.0);
+                }
             }
-            cx.restore();
+
+            gl.uniform1i(this.uniforms.sceneTex, 0);
+            gl.uniform1f(this.uniforms.time, model.oceanPhase);
+            gl.uniform1f(this.uniforms.stormFactor, stormFactor);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
     }
 };
-
 
 const MinimapRenderer = {
     canvas: document.getElementById('minimapCanvas'),
@@ -4123,8 +3046,7 @@ const MinimapRenderer = {
 
     bakeMinimapBuffer(model) {
         this.init();
-        WorldRenderer.renderTerrainToContext(this.bufferCtx, this.BUF_SCALE, 0, 0);
-
+        WebGLWorldRenderer.renderTerrainToContext(this.bufferCtx, this.BUF_SCALE, 0, 0);
         this.bufferCtx.save();
         this.bufferCtx.scale(this.BUF_SCALE, this.BUF_SCALE);
         for (const e of model.entities) {
@@ -4133,137 +3055,76 @@ const MinimapRenderer = {
                 this.bufferCtx.fillRect(e.x - e.w / 2, e.y - e.h / 2, e.w, e.h);
             }
         }
-
         this.bufferCtx.font = '800 175px Inter, -apple-system, sans-serif';
         this.bufferCtx.textAlign = 'center';
         for (const poi of POIS) {
-            this.bufferCtx.fillStyle = 'rgba(0, 0, 0, 0.88)';
-            this.bufferCtx.fillText(poi.name, poi.x + 12, poi.y + 12);
-            this.bufferCtx.fillStyle = '#ffffff';
-            this.bufferCtx.fillText(poi.name, poi.x, poi.y);
+            this.bufferCtx.fillStyle = 'rgba(0, 0, 0, 0.88)'; this.bufferCtx.fillText(poi.name, poi.x + 12, poi.y + 12);
+            this.bufferCtx.fillStyle = '#ffffff'; this.bufferCtx.fillText(poi.name, poi.x, poi.y);
         }
         this.bufferCtx.restore();
     },
 
     render(model) {
         if (!model.myPlayer) return;
-        const w = this.canvas.width;
-        const h = this.canvas.height;
-        const mCtx = this.ctx;
+        const w = this.canvas.width, h = this.canvas.height, mCtx = this.ctx;
         mCtx.clearRect(0, 0, w, h);
-
         mCtx.save();
-        mCtx.beginPath();
-        mCtx.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2);
-        mCtx.clip();
-
-        mCtx.fillStyle = '#061a33';
-        mCtx.fillRect(0, 0, w, h);
+        mCtx.beginPath(); mCtx.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2); mCtx.clip();
+        mCtx.fillStyle = '#061a33'; mCtx.fillRect(0, 0, w, h);
 
         const zoom = 0.068;
         mCtx.translate(w / 2, h / 2);
         mCtx.scale(zoom, zoom);
         mCtx.translate(-model.myPlayer.x, -model.myPlayer.y);
-
         mCtx.drawImage(this.bufferCanvas, 0, 0, WORLD_SIZE, WORLD_SIZE);
 
-        if (model.storm.closing) {
-            mCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-            mCtx.lineWidth = 24;
-            mCtx.beginPath();
-            mCtx.arc(model.storm.nextX, model.storm.nextY, model.storm.targetRadius, 0, Math.PI * 2);
-            mCtx.stroke();
-        }
-
-        mCtx.strokeStyle = '#c084fc';
-        mCtx.lineWidth = 34;
-        mCtx.beginPath();
-        mCtx.arc(model.storm.x, model.storm.y, model.storm.radius, 0, Math.PI * 2);
-        mCtx.stroke();
+        mCtx.strokeStyle = '#c084fc'; mCtx.lineWidth = 34;
+        mCtx.beginPath(); mCtx.arc(model.storm.x, model.storm.y, model.storm.radius, 0, Math.PI * 2); mCtx.stroke();
 
         mCtx.save();
         mCtx.translate(model.myPlayer.x, model.myPlayer.y);
         mCtx.rotate(model.myPlayer.angle);
         mCtx.fillStyle = '#ffffff';
-        mCtx.beginPath();
-        mCtx.moveTo(85, 0);
-        mCtx.lineTo(-55, -52);
-        mCtx.lineTo(-28, 0);
-        mCtx.lineTo(-55, 52);
-        mCtx.closePath();
-        mCtx.fill();
+        mCtx.beginPath(); mCtx.moveTo(85, 0); mCtx.lineTo(-55, -52); mCtx.lineTo(-28, 0); mCtx.lineTo(-55, 52); mCtx.closePath(); mCtx.fill();
         mCtx.restore();
-
         mCtx.restore();
     }
 };
 
-
 const WardrobeRenderer = {
     canvas: document.getElementById('wardrobeCanvas'),
     ctx: document.getElementById('wardrobeCanvas').getContext('2d'),
-
     render(timestamp, model) {
-        const w = this.canvas.width;
-        const h = this.canvas.height;
-        const wCtx = this.ctx;
+        const w = this.canvas.width, h = this.canvas.height, wCtx = this.ctx;
         wCtx.clearRect(0, 0, w, h);
-
         const grad = wCtx.createRadialGradient(w / 2, h / 2 + 8, 8, w / 2, h / 2 + 8, 72);
         grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
         grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
-        wCtx.fillStyle = grad;
-        wCtx.fillRect(0, 0, w, h);
+        wCtx.fillStyle = grad; wCtx.fillRect(0, 0, w, h);
 
         wCtx.save();
         wCtx.translate(w / 2, h / 2);
         wCtx.rotate(Math.sin(timestamp * 0.0022) * 0.45);
         wCtx.scale(1.65, 1.65);
 
-        wCtx.fillStyle = '#1e293b';
-        wCtx.beginPath();
-        wCtx.roundRect(-24, -12, 9, 24, 4);
-        wCtx.fill();
-
+        wCtx.fillStyle = '#1e293b'; wCtx.beginPath(); wCtx.roundRect(-24, -12, 9, 24, 4); wCtx.fill();
         const startWep = document.getElementById('startWeapon').value;
         if (startWep === 'NONE') {
             const pStyle = PICKAXE_STYLES[model.pickaxeStyle] || PICKAXE_STYLES.CLASSIC;
-            wCtx.fillStyle = model.playerSkin.dark;
-            wCtx.beginPath(); wCtx.arc(8, 15, 7, 0, Math.PI * 2); wCtx.fill();
-
-            wCtx.fillStyle = pStyle.handle;
-            wCtx.fillRect(8, 12, 28, 5);
-            if (pStyle.glow) { wCtx.shadowColor = pStyle.glow; wCtx.shadowBlur = 10; }
-            wCtx.fillStyle = pStyle.head;
-            wCtx.fillRect(30, -2, 6, 32);
-            wCtx.shadowBlur = 0;
+            wCtx.fillStyle = pStyle.handle; wCtx.fillRect(8, 12, 28, 5);
+            wCtx.fillStyle = pStyle.head; wCtx.fillRect(30, -2, 6, 32);
         } else {
             const wep = ITEMS[startWep] || ITEMS.PISTOL;
-            wCtx.fillStyle = model.playerSkin.dark;
-            wCtx.beginPath();
-            wCtx.arc(15, -10, 6.5, 0, Math.PI * 2);
-            wCtx.arc(8, 13, 6.5, 0, Math.PI * 2);
-            wCtx.fill();
-
-            wCtx.fillStyle = '#0f172a';
-            wCtx.fillRect(10, 5, 32, 7);
-            wCtx.fillStyle = wep.color;
-            wCtx.fillRect(16, 6, 16, 5);
+            wCtx.fillStyle = '#0f172a'; wCtx.fillRect(10, 5, 32, 7);
+            wCtx.fillStyle = wep.color; wCtx.fillRect(16, 6, 16, 5);
         }
-
-        wCtx.fillStyle = model.playerSkin.dark;
-        wCtx.beginPath(); wCtx.ellipse(0, 0, 18.5, 22.5, 0, 0, Math.PI * 2); wCtx.fill();
-
-        wCtx.fillStyle = model.playerSkin.hex;
-        wCtx.beginPath(); wCtx.arc(0, 0, 17.5, 0, Math.PI * 2); wCtx.fill();
+        wCtx.fillStyle = model.playerSkin.dark; wCtx.beginPath(); wCtx.ellipse(0, 0, 18.5, 22.5, 0, 0, Math.PI * 2); wCtx.fill();
+        wCtx.fillStyle = model.playerSkin.hex; wCtx.beginPath(); wCtx.arc(0, 0, 17.5, 0, Math.PI * 2); wCtx.fill();
         wCtx.strokeStyle = '#0f172a'; wCtx.lineWidth = 2.2; wCtx.stroke();
-
-        wCtx.fillStyle = '#0f172a';
-        wCtx.beginPath(); wCtx.roundRect(5, -8, 10, 16, 4); wCtx.fill();
+        wCtx.fillStyle = '#0f172a'; wCtx.beginPath(); wCtx.roundRect(5, -8, 10, 16, 4); wCtx.fill();
         wCtx.restore();
     }
 };
-
 
 const HUDView = {
     nodes: null,
@@ -4293,19 +3154,12 @@ const HUDView = {
         };
         this.last = {};
 
-        
         Bus.on('INVENTORY_UPDATED', player => this.renderInventory(player));
-        Bus.on('PLAYER_KILLS_UPDATED', kills => {
-            if (this.nodes) this.nodes.kills.innerText = kills;
-        });
+        Bus.on('PLAYER_KILLS_UPDATED', kills => { if (this.nodes) this.nodes.kills.innerText = kills; });
         Bus.on('INTERACTION_PROMPT', text => {
             if (!this.nodes) return;
-            if (text) {
-                this.nodes.interaction.style.display = 'block';
-                this.nodes.interaction.innerText = text;
-            } else {
-                this.nodes.interaction.style.display = 'none';
-            }
+            if (text) { this.nodes.interaction.style.display = 'block'; this.nodes.interaction.innerText = text; }
+            else this.nodes.interaction.style.display = 'none';
         });
         Bus.on('VEHICLE_ENTERED', vehicle => {
             this.nodes.interaction.style.display = 'none';
@@ -4313,50 +3167,30 @@ const HUDView = {
             document.getElementById('dash-veh-name').innerText = vehicle.name.toUpperCase();
             document.getElementById('dash-exit-hint').innerText = `[${Keybinds.interact.toUpperCase()}] Salir`;
         });
-        Bus.on('VEHICLE_EXITED', () => {
-            this.nodes.vehDash.classList.add('hidden');
-        });
+        Bus.on('VEHICLE_EXITED', () => this.nodes.vehDash.classList.add('hidden'));
         Bus.on('VEHICLE_TELEMETRY', ({ kmh, fuel }) => {
             document.getElementById('dash-speed').innerText = kmh;
             document.getElementById('dash-fuel').style.width = fuel.toFixed(0) + '%';
             document.getElementById('dash-fuel-pct').innerText = Math.ceil(fuel) + '%';
             const warnEl = document.getElementById('dash-fuel-warn');
-            if (fuel <= 0) warnEl.classList.remove('hidden');
-            else warnEl.classList.add('hidden');
+            if (fuel <= 0) warnEl.classList.remove('hidden'); else warnEl.classList.add('hidden');
         });
     },
-    setText(key, val) {
-        if (this.last[key] !== val) {
-            this.last[key] = val;
-            this.nodes[key].textContent = val;
-        }
-    },
-    setWidth(key, val) {
-        if (this.last[key] !== val) {
-            this.last[key] = val;
-            this.nodes[key].style.width = val;
-        }
-    },
+    setText(key, val) { if (this.last[key] !== val) { this.last[key] = val; this.nodes[key].textContent = val; } },
+    setWidth(key, val) { if (this.last[key] !== val) { this.last[key] = val; this.nodes[key].style.width = val; } },
     update(model, currentFps) {
         if (!model.myPlayer) return;
         if (!this.nodes) this.init();
         const p = model.myPlayer;
-
         this.setText('alive', model.alive);
-        this.setText('fps', currentFps);
+        this.setText('fps', `${currentFps} ${WebGLWorldRenderer.useWebGL ? 'GL' : '2D'}`);
 
         const secs = Math.max(0, Math.ceil(model.storm.timer));
         const mm = String(Math.floor(secs / 60)).padStart(2, '0');
         const ss = String(secs % 60).padStart(2, '0');
-        const sLabel = model.storm.closing
-            ? `¡TORMENTA CERRÁNDOSE! (${model.storm.damage} HP/s)`
-            : `Fase ${model.storm.phase} • Zona Segura`;
-        const sTimer = model.storm.closing ? 'EN MOVIMIENTO' : `${mm}:${ss}`;
-        this.setText('stormLabel', sLabel);
-        this.setText('stormTimer', sTimer);
-
-        const nearestPoi = IslandGeography.getNearestPOI(p.x, p.y);
-        this.setText('poiName', nearestPoi.name);
+        this.setText('stormLabel', model.storm.closing ? `¡TORMENTA CERRÁNDOSE! (${model.storm.damage} HP/s)` : `Fase ${model.storm.phase} • Zona Segura`);
+        this.setText('stormTimer', model.storm.closing ? 'EN MOVIMIENTO' : `${mm}:${ss}`);
+        this.setText('poiName', IslandGeography.getNearestPOI(p.x, p.y).name);
 
         this.setText('hpTxt', `${Math.ceil(p.hp)} / 100`);
         this.setWidth('hpBar', `${MathU.clamp(p.hp, 0, 100).toFixed(1)}%`);
@@ -4370,16 +3204,14 @@ const HUDView = {
         const showBuild = Boolean(model.buildMode);
         if (this.last.showBuild !== showBuild) {
             this.last.showBuild = showBuild;
-            if (showBuild) this.nodes.buildHint.classList.remove('hidden');
-            else this.nodes.buildHint.classList.add('hidden');
+            if (showBuild) this.nodes.buildHint.classList.remove('hidden'); else this.nodes.buildHint.classList.add('hidden');
         }
 
         const w = p.getWeapon();
         const isRanged = w.type === 'RANGED';
         if (this.last.isRanged !== isRanged) {
             this.last.isRanged = isRanged;
-            if (isRanged) this.nodes.ammoUi.classList.remove('hidden');
-            else this.nodes.ammoUi.classList.add('hidden');
+            if (isRanged) this.nodes.ammoUi.classList.remove('hidden'); else this.nodes.ammoUi.classList.add('hidden');
         }
         if (isRanged) {
             this.setText('weaponName', w.name.toUpperCase());
@@ -4396,7 +3228,6 @@ const HUDView = {
             slot.className = `inventory-slot ${i === player.activeSlot ? 'active' : ''}`;
             slot.onclick = () => player.selectSlot(i, GameEngine.getInstance().model);
             slot.innerHTML = `<span class="slot-key">${i + 1}</span>`;
-
             if (player.inventory[i]) {
                 const it = player.inventory[i].item;
                 slot.innerHTML += `<span style="font-size:1.3rem;">${it.icon}</span>`;
@@ -4414,6 +3245,188 @@ const HUDView = {
 
 
 
+
+const LobbyController = {
+    switchTab(tabId) {
+        InputController.remappingAction = null;
+        ['inicio', 'vestuario', 'ajustes'].forEach(t => {
+            const panel = document.getElementById(`tab-${t}`);
+            const btn = document.getElementById(`btn-${t}`);
+            if (t === tabId) { panel.classList.remove('hidden'); btn.classList.add('active'); }
+            else { panel.classList.add('hidden'); btn.classList.remove('active'); }
+        });
+    },
+    initLobbyUI(model) {
+        document.getElementById('stat-played').innerText = Stats.played;
+        document.getElementById('stat-wins').innerText = Stats.wins;
+        const paletteEl = document.getElementById('skin-palette');
+        paletteEl.innerHTML = '';
+        SKIN_COLORS.forEach(skin => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.title = skin.name;
+            btn.className = `swatch-btn ${model.playerSkin.hex === skin.hex ? 'selected' : ''}`;
+            btn.style.backgroundColor = skin.hex;
+            btn.onclick = () => { model.playerSkin = skin; this.initLobbyUI(model); };
+            paletteEl.appendChild(btn);
+        });
+        this.renderKeybindUI();
+        this.renderQuickControls();
+    },
+    renderKeybindUI() {
+        const list = document.getElementById('keybind-list');
+        list.innerHTML = '';
+        Object.keys(KEYBIND_LABELS).forEach(action => {
+            const isWaiting = InputController.remappingAction === action;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `keybind-btn ${isWaiting ? 'listening' : ''}`;
+            btn.innerHTML = `
+                <div style="font-size:0.62rem; font-weight:800; text-transform:uppercase; color:#94a3b8;">${KEYBIND_LABELS[action]}</div>
+                <div style="font-size:0.8rem; font-weight:900; margin-top:2px; color:${isWaiting ? '#fde047' : '#38bdf8'};">
+                    ${isWaiting ? 'Presiona...' : Keybinds[action].toUpperCase()}
+                </div>`;
+            btn.onclick = () => { InputController.remappingAction = action; this.renderKeybindUI(); };
+            list.appendChild(btn);
+        });
+    },
+    renderQuickControls() {
+        const grid = document.getElementById('quick-controls-grid');
+        const items = [
+            { k: `${Keybinds.up.toUpperCase()}${Keybinds.left.toUpperCase()}${Keybinds.down.toUpperCase()}${Keybinds.right.toUpperCase()}`, d: 'Moverse' },
+            { k: Keybinds.interact.toUpperCase(), d: 'Interactuar / Auto' },
+            { k: Keybinds.reload.toUpperCase(), d: 'Recargar' },
+            { k: `${Keybinds.wall.toUpperCase()}/${Keybinds.stair.toUpperCase()}/${Keybinds.cone.toUpperCase()}`, d: 'Construir' },
+            { k: '1 - 6', d: 'Inventario' },
+            { k: Keybinds.drop.toUpperCase(), d: 'Soltar' }
+        ];
+        grid.innerHTML = items.map(it => `<div class="quick-chip"><kbd>${it.k}</kbd><span>${it.d}</span></div>`).join('');
+    }
+};
+
+
+const ExplorationController = {
+    getMovementVector() {
+        let dirX = 0, dirY = 0;
+        if (InputController.keys[Keybinds.up]) dirY -= 1;
+        if (InputController.keys[Keybinds.down]) dirY += 1;
+        if (InputController.keys[Keybinds.left]) dirX -= 1;
+        if (InputController.keys[Keybinds.right]) dirX += 1;
+        return { dirX, dirY, sprinting: Boolean(InputController.keys['shift']) };
+    },
+    scanInteractions(actor, model) {
+        let bestTarget = null;
+        let bestDist = 74;
+
+        model.spatialHash.query(actor.x, actor.y, 200, e => {
+            if (e instanceof AbstractInteractable && e.hp > 0 && !e.opened) {
+                const d = MathU.dist(actor.x, actor.y, e.x, e.y);
+                if (d < bestDist) { bestDist = d; bestTarget = e; }
+            } else if (e.type === 'HOUSE' && e.door && e.door.hp > 0) {
+                const d = MathU.dist(actor.x, actor.y, e.door.x + e.door.w / 2, e.door.y + e.door.h / 2);
+                if (d < bestDist) { bestDist = d; bestTarget = { type: 'DOOR', door: e.door }; }
+            }
+        });
+
+        if (!actor.isBot) {
+            for (let i = 0; i < model.vehicles.length; i++) {
+                const v = model.vehicles[i];
+                if (!v.driver) {
+                    const d = MathU.dist(actor.x, actor.y, v.x, v.y);
+                    if (d < bestDist + 14) { bestDist = d; bestTarget = v; }
+                }
+            }
+            if (bestTarget) {
+                const keyLabel = Keybinds.interact.toUpperCase();
+                const promptText = bestTarget.type === 'DOOR'
+                    ? `[${keyLabel}] ${bestTarget.door.open ? 'Cerrar' : 'Abrir'} Puerta`
+                    : bestTarget.getInteractionPrompt(keyLabel);
+                Bus.emit('INTERACTION_PROMPT', promptText);
+
+                if (InputController.keys[Keybinds.interact]) {
+                    InputController.keys[Keybinds.interact] = false;
+                    if (bestTarget.type === 'DOOR') bestTarget.door.open = !bestTarget.door.open;
+                    else {
+                        bestTarget.interact(actor, model);
+                        if (bestTarget instanceof Vehicle) model.buildMode = null;
+                    }
+                }
+            } else {
+                Bus.emit('INTERACTION_PROMPT', null);
+            }
+        } else if (bestTarget) {
+            if (bestTarget.type === 'DOOR' && !bestTarget.door.open) bestTarget.door.open = true;
+            else if (bestTarget instanceof AbstractInteractable) bestTarget.interact(actor, model);
+        }
+    }
+};
+
+
+const CombatController = {
+    processPlayerActions(player, model) {
+        if (InputController.keys[Keybinds.drop]) {
+            InputController.keys[Keybinds.drop] = false;
+            if (player.activeSlot !== 0 && player.inventory[player.activeSlot]) {
+                model.addEntity(EntityFactory.createLoot(player.x + Math.cos(player.angle) * 35, player.y + Math.sin(player.angle) * 35, player.inventory[player.activeSlot].item));
+                player.inventory[player.activeSlot] = null;
+                player.fallbackToValidSlot();
+            }
+        }
+        if (InputController.keys[Keybinds.reload]) { InputController.keys[Keybinds.reload] = false; player.startReload(); }
+        if (InputController.keys[Keybinds.wall]) { InputController.keys[Keybinds.wall] = false; model.buildMode = model.buildMode === 'WALL' ? null : 'WALL'; }
+        if (InputController.keys[Keybinds.stair]) { InputController.keys[Keybinds.stair] = false; model.buildMode = model.buildMode === 'STAIR' ? null : 'STAIR'; }
+        if (InputController.keys[Keybinds.cone]) { InputController.keys[Keybinds.cone] = false; model.buildMode = model.buildMode === 'CONE' ? null : 'CONE'; }
+
+        if (InputController.mouse.down) {
+            if (model.buildMode) player.placeStructure(model);
+            else player.useItem(model);
+        } else {
+            player.actionTimer = 0;
+        }
+    }
+};
+
+
+const VehicleController = {
+    handleDriverExit(driver) {
+        if (InputController.keys[Keybinds.interact] && driver.vehicle) {
+            InputController.keys[Keybinds.interact] = false;
+            driver.vehicle.driver = null;
+            driver.vehicle = null;
+            driver.x += 55;
+            Bus.emit('VEHICLE_EXITED');
+        }
+    }
+};
+
+
+const MatchController = {
+    updateStorm(model, dt) {
+        const s = model.storm;
+        if (s.closing) {
+            s.radius = MathU.lerp(s.radius, s.targetRadius, dt * 0.14);
+            s.x = MathU.lerp(s.x, s.nextX, dt * 0.14);
+            s.y = MathU.lerp(s.y, s.nextY, dt * 0.14);
+            if (Math.abs(s.radius - s.targetRadius) < 12) {
+                s.closing = false;
+                s.phase++;
+                s.timer = Math.max(20, 45 - s.phase * 4);
+                s.damage = Math.min(10, s.phase * 2 - 1);
+            }
+        } else {
+            s.timer -= dt;
+            if (s.timer <= 0 && s.radius > 280) {
+                s.closing = true;
+                s.targetRadius = Math.max(250, s.radius * 0.58);
+                const shiftAng = Math.random() * Math.PI * 2;
+                const maxShift = (s.radius - s.targetRadius) * 0.55;
+                s.nextX = MathU.clamp(s.x + Math.cos(shiftAng) * maxShift, 2200, WORLD_SIZE - 2200);
+                s.nextY = MathU.clamp(s.y + Math.sin(shiftAng) * maxShift, 2200, WORLD_SIZE - 2200);
+            }
+        }
+    }
+};
+
 const InputController = {
     keys: {},
     mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2, down: false, rightDown: false, worldX: CENTER, worldY: CENTER },
@@ -4424,29 +3437,19 @@ const InputController = {
 
     isTypingInForm() {
         const el = document.activeElement;
-        if (!el) return false;
-        return el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA';
+        return el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA');
     },
-
     updateWorldMouse(camera) {
         this.mouse.worldX = (this.mouse.x - this.screenW / 2) + camera.x;
         this.mouse.worldY = (this.mouse.y - this.screenH / 2) + camera.y;
     },
-
     handleResize() {
         this.screenW = window.innerWidth;
         this.screenH = window.innerHeight;
-        const c = WorldRenderer.canvas;
-        c.width = Math.max(320, Math.floor(this.screenW * this.resScale));
-        c.height = Math.max(240, Math.floor(this.screenH * this.resScale));
-        c.style.width = this.screenW + 'px';
-        c.style.height = this.screenH + 'px';
-        WorldRenderer.ctx.setTransform(this.resScale, 0, 0, this.resScale, 0, 0);
+        WebGLWorldRenderer.resize(this.screenW, this.screenH, this.resScale);
     },
-
     bindEvents(engine) {
         window.addEventListener('resize', () => this.handleResize());
-
         window.addEventListener('keydown', e => {
             if (this.remappingAction !== null) {
                 e.preventDefault();
@@ -4456,58 +3459,34 @@ const InputController = {
                     StorageRepo.set('br2d_keybinds_v2', Keybinds);
                 }
                 this.remappingAction = null;
-                engine.renderKeybindUI();
-                engine.renderQuickControls();
+                LobbyController.renderKeybindUI();
+                LobbyController.renderQuickControls();
                 return;
             }
-
             if (engine.model.state !== 'PLAYING' || this.isTypingInForm()) return;
-
             const k = e.key.toLowerCase();
-            if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'tab'].includes(k)) {
-                e.preventDefault();
-            }
+            if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'tab'].includes(k)) e.preventDefault();
             this.keys[k] = true;
-
-            if (k >= '1' && k <= '6' && engine.model.myPlayer) {
-                engine.model.myPlayer.selectSlot(parseInt(k, 10) - 1, engine.model);
-            }
-
-            if (k === 'escape' && engine.model.buildMode) {
-                engine.model.buildMode = null;
-            }
+            if (k >= '1' && k <= '6' && engine.model.myPlayer) engine.model.myPlayer.selectSlot(parseInt(k, 10) - 1, engine.model);
+            if (k === 'escape' && engine.model.buildMode) engine.model.buildMode = null;
         });
+        window.addEventListener('keyup', e => { this.keys[e.key.toLowerCase()] = false; });
+        window.addEventListener('blur', () => { this.keys = {}; this.mouse.down = false; });
 
-        window.addEventListener('keyup', e => {
-            this.keys[e.key.toLowerCase()] = false;
-        });
-
-        window.addEventListener('blur', () => {
-            this.keys = {};
-            this.mouse.down = false;
-        });
-
-        const canvas = WorldRenderer.canvas;
+        const canvas = WebGLWorldRenderer.canvas;
         canvas.addEventListener('mousemove', e => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
+            this.mouse.x = e.clientX; this.mouse.y = e.clientY;
             this.updateWorldMouse(engine.model.camera);
         });
-
         canvas.addEventListener('mousedown', e => {
             if (engine.model.state !== 'PLAYING') return;
             if (e.button === 0) this.mouse.down = true;
-            if (e.button === 2) {
-                this.mouse.rightDown = true;
-                if (engine.model.buildMode) engine.model.buildMode = null;
-            }
+            if (e.button === 2) { this.mouse.rightDown = true; if (engine.model.buildMode) engine.model.buildMode = null; }
         });
-
         window.addEventListener('mouseup', e => {
             if (e.button === 0) this.mouse.down = false;
             if (e.button === 2) this.mouse.rightDown = false;
         });
-
         canvas.addEventListener('wheel', e => {
             if (engine.model.state !== 'PLAYING' || !engine.model.myPlayer) return;
             e.preventDefault();
@@ -4515,19 +3494,14 @@ const InputController = {
             let next = engine.model.myPlayer.activeSlot;
             for (let step = 0; step < 6; step++) {
                 next = (next + dir + 6) % 6;
-                if (engine.model.myPlayer.inventory[next]) {
-                    engine.model.myPlayer.selectSlot(next, engine.model);
-                    break;
-                }
+                if (engine.model.myPlayer.inventory[next]) { engine.model.myPlayer.selectSlot(next, engine.model); break; }
             }
         }, { passive: false });
-
         canvas.addEventListener('contextmenu', e => e.preventDefault());
     }
 };
 
 
-/
 class GameEngine {
     constructor() {
         if (GameEngine._instance) return GameEngine._instance;
@@ -4540,26 +3514,23 @@ class GameEngine {
         this.currentFps = 60;
         GameEngine._instance = this;
 
-        // Suscripción a eventos de fin de partida emitidos por el Modelo
         Bus.on('PLAYER_ELIMINATED', () => this.onGameOver());
         Bus.on('PLAYER_VICTORY', () => this.onVictory());
     }
-
     static getInstance() {
         if (!GameEngine._instance) new GameEngine();
         return GameEngine._instance;
     }
-
     bootstrap() {
         SpriteCache.getInstance().init();
+        WebGLWorldRenderer.init();
         HUDView.init();
         InputController.bindEvents(this);
         InputController.handleResize();
-        this.initLobbyUI();
+        LobbyController.initLobbyUI(this.model);
         this.lastTime = performance.now();
         requestAnimationFrame(ts => this.gameLoop(ts));
     }
-
     gameLoop(timestamp) {
         if (!this.lastTime) this.lastTime = timestamp;
         let rawDt = (timestamp - this.lastTime) / 1000;
@@ -4570,19 +3541,14 @@ class GameEngine {
             requestAnimationFrame(ts => this.gameLoop(ts));
             return;
         }
-
         if (this.model.state === 'PLAYING') {
             if (this.fpsLimit > 0) {
                 this.frameAccum += rawDt;
                 const minFrameTime = 1 / this.fpsLimit;
-                if (this.frameAccum < minFrameTime) {
-                    requestAnimationFrame(ts => this.gameLoop(ts));
-                    return;
-                }
+                if (this.frameAccum < minFrameTime) { requestAnimationFrame(ts => this.gameLoop(ts)); return; }
                 rawDt = this.frameAccum;
                 this.frameAccum = 0;
             }
-
             const dt = Math.min(rawDt, 0.05);
             this.frameCount++;
             this.fpsDisplayTimer += dt;
@@ -4591,17 +3557,14 @@ class GameEngine {
                 this.frameCount = 0;
                 this.fpsDisplayTimer = 0;
             }
-
             const camSmooth = parseFloat(document.getElementById('camSmoothSlider').value || '11');
             this.model.update(dt, camSmooth);
-            WorldRenderer.render(this.model, dt, InputController.screenW, InputController.screenH);
+            WebGLWorldRenderer.render(this.model, dt, InputController.screenW, InputController.screenH);
             MinimapRenderer.render(this.model);
             HUDView.update(this.model, this.currentFps);
         }
-
         requestAnimationFrame(ts => this.gameLoop(ts));
     }
-
     startGame() {
         if (document.activeElement) document.activeElement.blur();
         InputController.remappingAction = null;
@@ -4622,8 +3585,7 @@ class GameEngine {
         document.getElementById('vehicle-dash').classList.add('hidden');
         document.getElementById('interaction-text').style.display = 'none';
 
-        WorldRenderer.canvas.focus();
-
+        WebGLWorldRenderer.canvas.focus();
         const playerName = (document.getElementById('playerNameInput').value || 'Jugador').trim() || 'Jugador';
         const startWepKey = document.getElementById('startWeapon').value;
         this.model.initMatch(playerName, startWepKey);
@@ -4633,151 +3595,53 @@ class GameEngine {
         HUDView.renderInventory(this.model.myPlayer);
         HUDView.update(this.model, this.currentFps);
     }
-
     onGameOver() {
         if (this.model.state === 'END') return;
         this.model.state = 'END';
-        InputController.keys = {};
-        InputController.mouse.down = false;
+        InputController.keys = {}; InputController.mouse.down = false;
         document.getElementById('interaction-text').style.display = 'none';
-
         document.getElementById('game-hud').classList.add('hidden');
-        const endEl = document.getElementById('end-overlay');
-        endEl.style.display = 'flex';
-
+        document.getElementById('end-overlay').style.display = 'flex';
         document.getElementById('end-badge').innerText = 'Derrota en la Isla';
         document.getElementById('end-title').innerText = 'ELIMINADO';
         document.getElementById('end-title').style.color = '#f87171';
-
         const rank = Math.max(2, this.model.alive + 1);
         document.getElementById('end-rank').innerText = `#${rank} / 100`;
         document.getElementById('end-kills').innerText = this.model.myPlayer ? this.model.myPlayer.kills : 0;
         document.getElementById('end-damage').innerText = this.model.myPlayer ? this.model.myPlayer.damageDealt : 0;
     }
-
     onVictory() {
         if (this.model.state === 'END') return;
         this.model.state = 'END';
-        InputController.keys = {};
-        InputController.mouse.down = false;
+        InputController.keys = {}; InputController.mouse.down = false;
         document.getElementById('interaction-text').style.display = 'none';
-
         Stats.wins++;
         StorageRepo.set('br2d_stats_v2', Stats);
-
         document.getElementById('game-hud').classList.add('hidden');
-        const endEl = document.getElementById('end-overlay');
-        endEl.style.display = 'flex';
-
+        document.getElementById('end-overlay').style.display = 'flex';
         document.getElementById('end-badge').innerText = 'Último Sobreviviente';
         document.getElementById('end-title').innerText = '¡VICTORIA MAGISTRAL!';
         document.getElementById('end-title').style.color = '#fbbf24';
-
         document.getElementById('end-rank').innerText = '#1 / 100';
         document.getElementById('end-kills').innerText = this.model.myPlayer ? this.model.myPlayer.kills : 0;
         document.getElementById('end-damage').innerText = this.model.myPlayer ? this.model.myPlayer.damageDealt : 0;
     }
-
     returnToLobby() {
         this.model.state = 'MENU';
-        InputController.keys = {};
-        InputController.mouse.down = false;
+        InputController.keys = {}; InputController.mouse.down = false;
         document.getElementById('end-overlay').style.display = 'none';
         document.getElementById('game-hud').classList.add('hidden');
         const overlay = document.getElementById('menu-overlay');
-        overlay.classList.remove('hidden');
-        overlay.style.opacity = '1';
-        this.initLobbyUI();
-    }
-
-    switchTab(tabId) {
-        InputController.remappingAction = null;
-        ['inicio', 'vestuario', 'ajustes'].forEach(t => {
-            const panel = document.getElementById(`tab-${t}`);
-            const btn = document.getElementById(`btn-${t}`);
-            if (t === tabId) {
-                panel.classList.remove('hidden');
-                btn.classList.add('active');
-            } else {
-                panel.classList.add('hidden');
-                btn.classList.remove('active');
-            }
-        });
-    }
-
-    initLobbyUI() {
-        document.getElementById('stat-played').innerText = Stats.played;
-        document.getElementById('stat-wins').innerText = Stats.wins;
-
-        const paletteEl = document.getElementById('skin-palette');
-        paletteEl.innerHTML = '';
-        SKIN_COLORS.forEach(skin => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.title = skin.name;
-            btn.className = `swatch-btn ${this.model.playerSkin.hex === skin.hex ? 'selected' : ''}`;
-            btn.style.backgroundColor = skin.hex;
-            btn.onclick = () => {
-                this.model.playerSkin = skin;
-                this.initLobbyUI();
-            };
-            paletteEl.appendChild(btn);
-        });
-
-        this.renderKeybindUI();
-        this.renderQuickControls();
-    }
-
-    renderKeybindUI() {
-        const list = document.getElementById('keybind-list');
-        list.innerHTML = '';
-        Object.keys(KEYBIND_LABELS).forEach(action => {
-            const isWaiting = InputController.remappingAction === action;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `keybind-btn ${isWaiting ? 'listening' : ''}`;
-            btn.innerHTML = `
-                <div style="font-size:0.62rem; font-weight:800; text-transform:uppercase; color:#94a3b8;">${KEYBIND_LABELS[action]}</div>
-                <div style="font-size:0.8rem; font-weight:900; margin-top:2px; color:${isWaiting ? '#fde047' : '#38bdf8'};">
-                    ${isWaiting ? 'Presiona...' : Keybinds[action].toUpperCase()}
-                </div>
-            `;
-            btn.onclick = () => {
-                InputController.remappingAction = action;
-                this.renderKeybindUI();
-            };
-            list.appendChild(btn);
-        });
-    }
-
-    renderQuickControls() {
-        const grid = document.getElementById('quick-controls-grid');
-        const items = [
-            { k: `${Keybinds.up.toUpperCase()}${Keybinds.left.toUpperCase()}${Keybinds.down.toUpperCase()}${Keybinds.right.toUpperCase()}`, d: 'Moverse' },
-            { k: Keybinds.interact.toUpperCase(), d: 'Interactuar / Auto' },
-            { k: Keybinds.reload.toUpperCase(), d: 'Recargar' },
-            { k: `${Keybinds.wall.toUpperCase()}/${Keybinds.stair.toUpperCase()}/${Keybinds.cone.toUpperCase()}`, d: 'Construir' },
-            { k: '1 - 6', d: 'Inventario' },
-            { k: Keybinds.drop.toUpperCase(), d: 'Soltar' }
-        ];
-        grid.innerHTML = items.map(it => `
-            <div class="quick-chip">
-                <kbd>${it.k}</kbd>
-                <span>${it.d}</span>
-            </div>
-        `).join('');
+        overlay.classList.remove('hidden'); overlay.style.opacity = '1';
+        LobbyController.initLobbyUI(this.model);
     }
 }
-
 
 const engine = GameEngine.getInstance();
-
-function switchTab(tabId) { engine.switchTab(tabId); }
+function switchTab(tabId) { LobbyController.switchTab(tabId); }
 function startGame() { engine.startGame(); }
 function returnToLobby() { engine.returnToLobby(); }
-function updateWardrobeSelection() {
-    engine.model.pickaxeStyle = document.getElementById('pickaxeSelect').value;
-}
+function updateWardrobeSelection() { engine.model.pickaxeStyle = document.getElementById('pickaxeSelect').value; }
 function onResolutionChange(val) {
     InputController.resScale = parseFloat(val);
     document.getElementById('resValLabel').innerText = InputController.resScale.toFixed(1) + 'x';
@@ -4787,13 +3651,11 @@ function resetKeybinds() {
     Keybinds = Object.assign({}, DEFAULT_KEYBINDS);
     StorageRepo.set('br2d_keybinds_v2', Keybinds);
     InputController.remappingAction = null;
-    engine.renderKeybindUI();
-    engine.renderQuickControls();
+    LobbyController.renderKeybindUI();
+    LobbyController.renderQuickControls();
 }
 
-window.addEventListener('load', () => {
-    engine.bootstrap();
-});
+window.addEventListener('load', () => engine.bootstrap());
 </script>
 </body>
 </html>
